@@ -5,14 +5,14 @@ extends Node
 func _ready() -> void:
 	var simulation=SimulationCore.new()
 	
-	print(simulation.get_status_message())
+	print(simulation.get_status_message(),"\n")
 	
 	var loaded=simulation.load_scenario("res://data/scenarios/reconstruction_1946.json")
 	
 	if not loaded:
 		print("Failed to load scenario!")
 		return
-	print("Scenario loaded succesfully!")
+	print("Scenario loaded succesfully!","\n")
 	
 	print("Current date: ",simulation.get_current_month(),"/",simulation.get_current_year())
 	print("Current turn: ",simulation.get_turn_number())
@@ -20,7 +20,7 @@ func _ready() -> void:
 	simulation.advance_month()
 	
 	print("After advancing: ",simulation.get_current_month(),"/",simulation.get_current_year())
-	print("Current turn:",simulation.get_turn_number())
+	print("Current turn:",simulation.get_turn_number(),"\n")
 	
 	var created=simulation.create_organization("org001","Yakuza-gumi","YAKUZA", "BOSS_HOUSE","")
 	print("Organization created: ",created)
@@ -31,11 +31,25 @@ func _ready() -> void:
 	var vassal_house=simulation.create_organization("org002","Dragon-kai","YAKUZA","VASSAL_HOUSE","org001")
 	var vassal_crew=simulation.create_organization("org003","Tiger-ikka","YAKUZA","VASSAL_CREW","org002")
 	var vassal_crew2=simulation.create_organization("org004","Elephant-gumi","YAKUZA","BOSS_HOUSE","org001")
+	var vassal_crew3=simulation.create_organization("org005","Inu-gumi","YAKUZA","VASSAL_CREW","org002")
+	var vassal_crew4=simulation.create_organization("org006","Neko-kai","YAKUZA","VASSAL_CREW","org002")
 	
-	print("Organization count: ",simulation.get_organization_count())
 	
-	print("Organization name: ",simulation.get_organization_name("org004"))
-	print("Non-existent Organization: ",simulation.get_organization_name("org999"))
+	print("Organization count: ",simulation.get_organization_count(),"\n")
+	
+	print("Organization name: ",simulation.get_organization_name("org003"))
+	print("Non-existent Organization: ",simulation.get_organization_name("org999"),"\n")
+	
+	print("Yakuza-gumi parent:",simulation.get_parent_organization_id("org001"))
+	print("Dragon-kai parent:",simulation.get_parent_organization_id("org002"))
+	print("Tiger-ikka parent:",simulation.get_parent_organization_id("org003"),"\n")
+
+	print("Yakuza-gumi Subsidiaries: ",simulation.get_direct_subsidiaries("org001"))
+	print("Dragon-kai Subsidiaries: ",simulation.get_direct_subsidiaries("org002"))
+	print("Neko-kai Subsidiaries: ",simulation.get_direct_subsidiaries("org006"),"\n")
+
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 		pass

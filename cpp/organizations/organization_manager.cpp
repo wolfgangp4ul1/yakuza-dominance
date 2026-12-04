@@ -57,7 +57,8 @@ namespace godot
         return result.second;
     }
 
-    const OrganizationData* OrganizationManager::get_organization(
+    const OrganizationData* OrganizationManager::get_organization
+    (
         const std::string& id
     ) const
     {
@@ -74,6 +75,34 @@ namespace godot
     size_t OrganizationManager::get_organization_count() const
     {
         return organizations.size();
+    }
+
+    std::string OrganizationManager::get_parent_organization_id(const std::string& id) const
+    {
+        auto i=organizations.find(id);
+
+        if(i==organizations.end())
+        {
+            return "";
+        }
+        return i->second.parent_organization_id;
+    }
+
+    std::vector<std::string> OrganizationManager::get_direct_subsidiaries
+    (
+        const std::string& id
+    ) const
+    {
+        std::vector<std::string> direct_subsidiaries;
+        
+        for(const auto& i:organizations)
+        {
+            if(i.second.parent_organization_id==id)
+            {
+                direct_subsidiaries.push_back(i.first);
+            }
+        }
+        return direct_subsidiaries;
     }
 
 }

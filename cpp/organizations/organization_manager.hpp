@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <string>
 #include <cstddef>
+#include <vector>
 
 namespace godot
 {
@@ -18,5 +19,12 @@ namespace godot
             const OrganizationData* get_organization(const std::string& id) const;
 
             size_t get_organization_count() const;
+
+            std::string get_parent_organization_id(const std::string& id) const;
+
+            std::vector<std::string> get_direct_subsidiaries
+            (
+                const std::string& id
+            ) const;
     };
 }

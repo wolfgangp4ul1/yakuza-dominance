@@ -38,6 +38,9 @@ namespace godot
             );
             int get_organization_count() const;
             String get_organization_name(const String& id) const;
+            String get_parent_organization_id(const String& id) const;
+            PackedStringArray get_direct_subsidiaries(const String& id) const;
+
 
     };
 }
