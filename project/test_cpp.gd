@@ -1,0 +1,41 @@
+extends Node
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	var simulation=SimulationCore.new()
+	
+	print(simulation.get_status_message())
+	
+	var loaded=simulation.load_scenario("res://data/scenarios/reconstruction_1946.json")
+	
+	if not loaded:
+		print("Failed to load scenario!")
+		return
+	print("Scenario loaded succesfully!")
+	
+	print("Current date: ",simulation.get_current_month(),"/",simulation.get_current_year())
+	print("Current turn: ",simulation.get_turn_number())
+	
+	simulation.advance_month()
+	
+	print("After advancing: ",simulation.get_current_month(),"/",simulation.get_current_year())
+	print("Current turn:",simulation.get_turn_number())
+	
+	var created=simulation.create_organization("org001","Yakuza-gumi","YAKUZA", "BOSS_HOUSE","")
+	print("Organization created: ",created)
+	
+	var duplicate=simulation.create_organization("org001","Yakuza-gang-gumi","YAKUZA","BOSS_HOUSE","")
+	print("Organization created: ",duplicate)
+	
+	var vassal_house=simulation.create_organization("org002","Dragon-kai","YAKUZA","VASSAL_HOUSE","org001")
+	var vassal_crew=simulation.create_organization("org003","Tiger-ikka","YAKUZA","VASSAL_CREW","org002")
+	var vassal_crew2=simulation.create_organization("org004","Elephant-gumi","YAKUZA","BOSS_HOUSE","org001")
+	
+	print("Organization count: ",simulation.get_organization_count())
+	
+	print("Organization name: ",simulation.get_organization_name("org004"))
+	print("Non-existent Organization: ",simulation.get_organization_name("org999"))
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+		pass

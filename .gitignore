@@ -1,0 +1,25 @@
+# Godot generated files
+.project/
+.godot/
+
+# Compiled binaries
+*.dll
+*.obj
+*.pdb
+*.lib
+*.exp
+
+# Build directories
+build/
+bin/
+
+# Visual Studio
+.vs/
+.vscode/
+
+# SCons
+.sconsign.dblite
+
+# Temporary files
+*.tmp
+*.log

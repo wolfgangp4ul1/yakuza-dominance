@@ -1,0 +1,174 @@
+#include "simulation_core.hpp"
+
+namespace godot
+{
+    void SimulationCore::_bind_methods()
+    {
+        ClassDB::bind_method(
+            D_METHOD("get_status_message"),
+            &SimulationCore::get_status_message
+        );
+        ClassDB::bind_method(
+            D_METHOD("advance_month"),
+            &SimulationCore::advance_month
+        );
+        ClassDB::bind_method(
+            D_METHOD("get_current_year"),
+            &SimulationCore::get_current_year
+        );
+        ClassDB::bind_method(
+            D_METHOD("get_current_month"),
+            &SimulationCore::get_current_month
+        );
+        ClassDB::bind_method(
+            D_METHOD("get_turn_number"),
+            &SimulationCore::get_turn_number
+        );
+        ClassDB::bind_method(
+            D_METHOD("intialize","year","month"),
+            &SimulationCore::intialize
+        );
+        ClassDB::bind_method(
+            D_METHOD("load_scenario","file_path"),
+            &SimulationCore::load_scenario
+        );
+        ClassDB::bind_method(
+            D_METHOD(
+                "create_organization",
+                "id",
+                "name",
+                "type",
+                "structure",
+                "parent_organization_id"
+            ),
+            &SimulationCore::create_organization
+        );
+        ClassDB::bind_method(
+            D_METHOD("get_organization_count"),
+            &SimulationCore::get_organization_count
+        );
+        ClassDB::bind_method(
+            D_METHOD("get_organization_name","id"),
+            &SimulationCore::get_organization_name
+        );
+    }
+
+    String SimulationCore::get_status_message() const
+    {
+        return "Yakuza:Dominance Simulation Core is Online!";
+    }
+
+    bool SimulationCore::load_scenario(const String& file_path)
+    {
+        ScenarioData scenario=scenario_loader.load_scenario(file_path);
+
+        if
+        (
+            scenario.id.empty() ||
+            scenario.starting_year < 1 ||
+            scenario.starting_month < 1 ||
+            scenario.starting_month > 12 ||
+            scenario.city_name.empty() ||
+            scenario.district_name.empty()
+        )
+        {
+            return false;
+        }
+        
+        time_system.set_starting_date(
+            scenario.starting_year,
+            scenario.starting_month
+        );
+        return true;
+    }
+
+    void SimulationCore::intialize(int year,int month)
+    {
+        time_system.set_starting_date(year,month);
+    }
+
+    void SimulationCore::advance_month()
+    {
+        time_system.advance_month();
+    }
+
+    int SimulationCore::get_current_year()  const
+    {
+        return time_system.get_current_year();
+    }
+
+    int SimulationCore::get_current_month()  const
+    {
+        return time_system.get_current_month();
+    }
+
+    int SimulationCore::get_turn_number()  const
+    {
+        return time_system.get_turn_number();
+    }
+
+    bool SimulationCore::create_organization(
+        const String& id,
+        const String& name,
+        const String& type,
+        const String& structure,
+        const String& parent_organization_id
+    )
+    {
+        OrganizationData organization;
+
+        organization.id=id.utf8().get_data();
+        organization.name=name.utf8().get_data();
+        organization.parent_organization_id=parent_organization_id.utf8().get_data();
+
+        if(type=="YAKUZA")
+        {
+            organization.type=OrganizationType::YAKUZA;
+        }
+        else if(type=="BOSOZOKU")
+        {
+            organization.type=OrganizationType::BOSOZOKU;
+        }
+        else
+        {
+            return false;
+        }
+
+        if(structure=="BOSS_HOUSE")
+        {
+            organization.structure=OrganizationStructure::BOSS_HOUSE;
+        }
+        else if(structure=="VASSAL_HOUSE")
+        {
+            organization.structure=OrganizationStructure::VASSAL_HOUSE;
+        }
+        else if(structure=="VASSAL_CREW")
+        {
+            organization.structure=OrganizationStructure::VASSAL_CREW;
+        }
+        else
+        {
+            return false;
+        }
+
+        return organization_manager.create_organization(organization);
+    }
+
+    int SimulationCore::get_organization_count() const
+    {
+        return static_cast<int>(organization_manager.get_organization_count());
+    }
+
+    String SimulationCore::get_organization_name(const String& id) const
+    {
+        std::string organization_id=id.utf8().get_data();
+
+        const OrganizationData* organization=organization_manager.get_organization(organization_id);
+
+        if(organization==nullptr)
+        {
+            return "";
+        }
+        return String(organization->name.c_str());
+    }
+}

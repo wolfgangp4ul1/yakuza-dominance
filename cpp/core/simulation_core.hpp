@@ -1,0 +1,43 @@
+#pragma once
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/core/class_db.hpp>
+
+#include "systems/time_system.hpp"
+#include "scenarios/scenario_loader.hpp"
+#include "organizations/organization_manager.hpp"
+
+namespace godot
+{
+    class SimulationCore : public RefCounted
+    {
+        GDCLASS(SimulationCore,RefCounted)
+
+        private:
+            TimeSystem time_system;
+            OrganizationManager organization_manager;
+            ScenarioLoader scenario_loader;
+        protected:
+            static void _bind_methods();
+        public:
+            String get_status_message() const;
+
+            bool load_scenario(const String& file_path);
+            void intialize(int year, int month);
+            void advance_month();
+
+            int get_current_year() const;
+            int get_current_month() const;
+            int get_turn_number() const;
+
+            bool create_organization(
+                const String& id,
+                const String& name,
+                const String& type,
+                const String& structure,
+                const String& parent_organization_id
+            );
+            int get_organization_count() const;
+            String get_organization_name(const String& id) const;
+
+    };
+}
