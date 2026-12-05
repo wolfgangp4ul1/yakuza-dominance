@@ -48,6 +48,12 @@ namespace godot
                 const String& organization_id,
                 const String& new_parent_id 
             );
+            bool transfer_allegiance
+            (
+                const String& organization_id,
+                const String& new_parent_id 
+            );
+            bool declare_independence(const String& organization_id);
 
     };
 }

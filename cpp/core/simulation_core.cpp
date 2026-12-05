@@ -97,6 +97,25 @@ namespace godot
             ),
             &SimulationCore::submit_to_house
         );
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "transfer_allegiance",
+                "organization_id",
+                "new_parent_id"
+            ),
+            &SimulationCore::transfer_allegiance
+        );
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "declare_independence",
+                "organization_id"
+            ),
+            &SimulationCore::declare_independence
+        );
     }
 
     String SimulationCore::get_status_message() const
@@ -314,5 +333,22 @@ namespace godot
         std::string new_parent=new_parent_id.utf8().get_data();
 
         return organization_manager.submit_to_house(organization,new_parent);
+    }
+    bool SimulationCore::transfer_allegiance
+    (
+        const String& organization_id,
+        const String& new_parent_id 
+    )
+    {
+        std::string organization=organization_id.utf8().get_data();
+        std::string new_parent=new_parent_id.utf8().get_data();
+
+        return organization_manager.transfer_allegiance(organization,new_parent);
+    }
+    bool SimulationCore::declare_independence(const String& organization_id)
+    {
+        std::string organization=organization_id.utf8().get_data();
+
+        return organization_manager.declare_independence(organization);
     }
 }
