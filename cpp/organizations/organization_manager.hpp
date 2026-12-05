@@ -29,5 +29,6 @@ namespace godot
 
             std::string get_ultimate_boss_house_id(const std::string& id) const;
 
+            std::vector<std::string> get_all_descendants(const std::string& id) const;
     };
 }

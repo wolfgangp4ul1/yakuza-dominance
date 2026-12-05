@@ -51,9 +51,10 @@ func _ready() -> void:
 	print("Dragon-kai ultimate boss: ", simulation.get_ultimate_boss_house_id("org001"))
 	print("Neko-kai ultimate boss: ", simulation.get_ultimate_boss_house_id("org006"))
 	print("Yakuza-gumi ultimate boss: ",simulation.get_ultimate_boss_house_id("org001"))
-	print("Non-Existents ultimate boss: ", simulation.get_ultimate_boss_house_id("org999"))
+	print("Non-Existents ultimate boss: ", simulation.get_ultimate_boss_house_id("org999"),"\n")
 
-
+	print("Yakuza-gumi all descendants list: ",simulation.get_all_descendants("org001"))
+	print("Elephant-gumi all descendants list: ",simulation.get_all_descendants("org004"),"\n")
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 		pass

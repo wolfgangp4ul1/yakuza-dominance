@@ -77,6 +77,11 @@ namespace godot
             D_METHOD("get_ultimate_boss_house_id","id"),
             &SimulationCore::get_ultimate_boss_house_id
         );
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_all_descendants", "id"),
+            &SimulationCore::get_all_descendants
+        );
     }
 
     String SimulationCore::get_status_message() const
@@ -232,5 +237,21 @@ namespace godot
             id.utf8().get_data()
         );
         return String(ultimate_boss_house_id.c_str());
+    }
+
+    PackedStringArray SimulationCore::get_all_descendants(const String& id) const
+    {
+        PackedStringArray result;
+
+        std::vector<std::string> all_descendants=organization_manager.get_all_descendants
+        (
+            id.utf8().get_data()
+        );
+        
+        for(const auto& descendant_id:all_descendants)
+        {
+            result.append(String(descendant_id.c_str()));
+        }
+        return result;
     }
 }

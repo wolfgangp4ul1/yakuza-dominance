@@ -105,7 +105,10 @@ namespace godot
         return direct_subsidiaries;
     }
 
-    std::string OrganizationManager::get_ultimate_boss_house_id(const std::string& id) const
+    std::string OrganizationManager::get_ultimate_boss_house_id
+    (
+        const std::string& id
+    ) const
     {
         std::string current_id=id;
 
@@ -125,6 +128,29 @@ namespace godot
 
             current_id=i->second.parent_organization_id;
         }
+    }
+
+    std::vector<std::string> OrganizationManager::get_all_descendants
+    (
+        const std::string& id
+    ) const
+    {
+        std::vector<std::string> descendants;
+        
+        for(const auto& descendant:get_direct_subsidiaries(id))
+        {
+            descendants.push_back(descendant);
+
+            std::vector<std::string> nested_descendants=get_all_descendants(descendant);
+
+            descendants.insert
+            (
+                descendants.end(),
+                nested_descendants.begin(),
+                nested_descendants.end()
+            );
+        }
+        return descendants;
     }
 
 }
