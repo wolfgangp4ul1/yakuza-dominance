@@ -43,6 +43,11 @@ namespace godot
             String get_ultimate_boss_house_id(const String& id) const;
             PackedStringArray get_all_descendants(const String& id) const;
             PackedStringArray get_ancestors(const String& id) const;
+            bool submit_to_house
+            (
+                const String& organization_id,
+                const String& new_parent_id 
+            );
 
     };
 }

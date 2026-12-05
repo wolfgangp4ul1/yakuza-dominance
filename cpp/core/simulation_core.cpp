@@ -79,13 +79,23 @@ namespace godot
         );
         ClassDB::bind_method
         (    
-            D_METHOD("get_all_descendants", "id"),
+            D_METHOD("get_all_descendants","id"),
             &SimulationCore::get_all_descendants
         );
         ClassDB::bind_method
         (
-            D_METHOD("get_ancestors", "id"),
+            D_METHOD("get_ancestors","id"),
             &SimulationCore::get_ancestors
+        );
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "submit_to_house",
+                "organization_id",
+                "new_parent_id"
+            ),
+            &SimulationCore::submit_to_house
         );
     }
 
@@ -292,5 +302,17 @@ namespace godot
             result.append(String(ancestor_id.c_str()));
         }
         return result;
+    }
+
+    bool SimulationCore::submit_to_house
+    (
+        const String& organization_id,
+        const String& new_parent_id 
+    )
+    {
+        std::string organization=organization_id.utf8().get_data();
+        std::string new_parent=new_parent_id.utf8().get_data();
+
+        return organization_manager.submit_to_house(organization,new_parent);
     }
 }

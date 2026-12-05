@@ -30,7 +30,7 @@ func _ready() -> void:
 	
 	var vassal_house=simulation.create_organization("org002","Dragon-kai","YAKUZA","VASSAL_HOUSE","org001")
 	var vassal_crew=simulation.create_organization("org003","Tiger-ikka","YAKUZA","VASSAL_CREW","org002")
-	var vassal_crew2=simulation.create_organization("org004","Elephant-gumi","YAKUZA","BOSS_HOUSE","org001")
+	var vassal_crew2=simulation.create_organization("org004","Elephant-gumi","YAKUZA","BOSS_HOUSE","")
 	var vassal_crew3=simulation.create_organization("org005","Inu-gumi","YAKUZA","VASSAL_CREW","org002")
 	var vassal_crew4=simulation.create_organization("org006","Neko-kai","YAKUZA","VASSAL_CREW","org002")
 	
@@ -57,7 +57,10 @@ func _ready() -> void:
 	print("Elephant-gumi all descendants list: ",simulation.get_all_descendants("org004"),"\n")
 
 	print("Neko-Kai ancestors list: ",simulation.get_ancestors("org006"))
-	print("Yakuza-gumi ancestors list: ",simulation.get_ancestors("org001"))
+	print("Yakuza-gumi ancestors list: ",simulation.get_ancestors("org001"),"\n")
+	
+	print("Changing allegiance of Elephant-gumi: ",simulation.submit_to_house("org004","org001"))
+	print("Checking ancestors of Elephant-gumi",simulation.get_ancestors("org004"))
 
 
 

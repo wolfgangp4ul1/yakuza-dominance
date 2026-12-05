@@ -32,5 +32,11 @@ namespace godot
             std::vector<std::string> get_all_descendants(const std::string& id) const;
 
             std::vector<std::string> get_ancestors(const std::string& id) const;
+
+            bool submit_to_house
+            (
+                const std::string& organization_id,
+                const std::string& new_parent_id
+            );
     };
 }
