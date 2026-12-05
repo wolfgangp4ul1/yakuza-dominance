@@ -61,7 +61,7 @@ func _ready() -> void:
 	
 	print("Changing allegiance of Elephant-gumi: ",simulation.submit_to_house("org004","org001"))
 	print("Giving Elephant-gumi to Dragon-kai: ",simulation.transfer_allegiance("org004","org002"))
-	#print("Dragon-Kai Declares independence from Yakuza-gumi: ",simulation.declare_independence("org002"))
+	print("Dragon-Kai Declares independence from Yakuza-gumi: ",simulation.declare_independence("org002"))
 	print("Checking ancestors of Elephant-gumi",simulation.get_ancestors("org004"),"\n")
 
 

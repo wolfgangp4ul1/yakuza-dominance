@@ -63,14 +63,14 @@ namespace godot
         const std::string& id
     ) const
     {
-        auto i= organizations.find(id);
+        auto organization= organizations.find(id);
 
-        if(i==organizations.end())
+        if(organization==organizations.end())
         {
             return nullptr;
         }
 
-        return &i->second;
+        return &organization->second;
     }
 
     size_t OrganizationManager::get_organization_count() const
@@ -80,13 +80,13 @@ namespace godot
 
     std::string OrganizationManager::get_parent_organization_id(const std::string& id) const
     {
-        auto i=organizations.find(id);
+        auto organization=organizations.find(id);
 
-        if(i==organizations.end())
+        if(organization==organizations.end())
         {
             return "";
         }
-        return i->second.parent_organization_id;
+        return organization->second.parent_organization_id;
     }
 
     std::vector<std::string> OrganizationManager::get_direct_subsidiaries
@@ -96,11 +96,11 @@ namespace godot
     {
         std::vector<std::string> direct_subsidiaries;
         
-        for(const auto& i:organizations)
+        for(const auto& organization:organizations)
         {
-            if(i.second.parent_organization_id==id)
+            if(organization.second.parent_organization_id==id)
             {
-                direct_subsidiaries.push_back(i.first);
+                direct_subsidiaries.push_back(organization.first);
             }
         }
         return direct_subsidiaries;
@@ -115,19 +115,19 @@ namespace godot
 
         while(true)
         {
-            auto i=organizations.find(current_id);
+            auto organization=organizations.find(current_id);
 
-            if(i==organizations.end())
+            if(organization==organizations.end())
             {
                 return "";
             }
             
-            if(i->second.parent_organization_id=="")
+            if(organization->second.parent_organization_id=="")
             {
                 return current_id;
             }
 
-            current_id=i->second.parent_organization_id;
+            current_id=organization->second.parent_organization_id;
         }
     }
 
@@ -164,18 +164,18 @@ namespace godot
 
         while(true)
         {
-            auto i=organizations.find(current_id);
+            auto organization=organizations.find(current_id);
             
-            if(i==organizations.end())
+            if(organization==organizations.end())
             {
                 return ancestors;
             }
 
-            if(i->second.parent_organization_id=="")
+            if(organization->second.parent_organization_id=="")
             {
                 return ancestors;
             }
-            current_id=i->second.parent_organization_id;
+            current_id=organization->second.parent_organization_id;
             ancestors.push_back(current_id);
         }
     }
