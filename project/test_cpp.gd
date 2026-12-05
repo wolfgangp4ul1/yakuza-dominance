@@ -55,6 +55,15 @@ func _ready() -> void:
 
 	print("Yakuza-gumi all descendants list: ",simulation.get_all_descendants("org001"))
 	print("Elephant-gumi all descendants list: ",simulation.get_all_descendants("org004"),"\n")
+
+	print("Neko-Kai ancestors list: ",simulation.get_ancestors("org006"))
+	print("Yakuza-gumi ancestors list: ",simulation.get_ancestors("org001"))
+
+
+
+
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 		pass

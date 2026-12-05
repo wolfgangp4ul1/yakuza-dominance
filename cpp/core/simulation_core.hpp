@@ -42,6 +42,7 @@ namespace godot
             PackedStringArray get_direct_subsidiaries(const String& id) const;
             String get_ultimate_boss_house_id(const String& id) const;
             PackedStringArray get_all_descendants(const String& id) const;
+            PackedStringArray get_ancestors(const String& id) const;
 
     };
 }

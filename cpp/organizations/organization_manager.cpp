@@ -153,4 +153,30 @@ namespace godot
         return descendants;
     }
 
+    std::vector<std::string> OrganizationManager::get_ancestors
+    (
+        const std::string& id
+    ) const
+    {
+        std::vector<std::string> ancestors;
+        std::string current_id=id;
+
+        while(true)
+        {
+            auto i=organizations.find(current_id);
+            
+            if(i==organizations.end())
+            {
+                return ancestors;
+            }
+
+            if(i->second.parent_organization_id=="")
+            {
+                return ancestors;
+            }
+            current_id=i->second.parent_organization_id;
+            ancestors.push_back(current_id);
+        }
+    }
+
 }

@@ -82,6 +82,11 @@ namespace godot
             D_METHOD("get_all_descendants", "id"),
             &SimulationCore::get_all_descendants
         );
+        ClassDB::bind_method
+        (
+            D_METHOD("get_ancestors", "id"),
+            &SimulationCore::get_ancestors
+        );
     }
 
     String SimulationCore::get_status_message() const
@@ -192,7 +197,10 @@ namespace godot
         return static_cast<int>(organization_manager.get_organization_count());
     }
 
-    String SimulationCore::get_organization_name(const String& id) const
+    String SimulationCore::get_organization_name
+    (
+        const String& id
+    ) const
     {
         std::string organization_id=id.utf8().get_data();
 
@@ -205,7 +213,10 @@ namespace godot
         return String(organization->name.c_str());
     }
 
-    String SimulationCore::get_parent_organization_id(const String& id) const
+    String SimulationCore::get_parent_organization_id
+    (
+        const String& id
+    ) const
     {
         std::string parent_id=organization_manager.get_parent_organization_id
         (
@@ -214,7 +225,10 @@ namespace godot
         return String(parent_id.c_str());
     }
 
-    PackedStringArray SimulationCore::get_direct_subsidiaries(const String& id) const
+    PackedStringArray SimulationCore::get_direct_subsidiaries
+    (
+        const String& id
+    ) const
     {
         PackedStringArray result;
 
@@ -230,7 +244,10 @@ namespace godot
         return result;
     }
 
-    String SimulationCore::get_ultimate_boss_house_id(const String& id) const
+    String SimulationCore::get_ultimate_boss_house_id
+    (
+        const String& id
+    ) const
     {
         std::string ultimate_boss_house_id=organization_manager.get_ultimate_boss_house_id
         (
@@ -239,7 +256,10 @@ namespace godot
         return String(ultimate_boss_house_id.c_str());
     }
 
-    PackedStringArray SimulationCore::get_all_descendants(const String& id) const
+    PackedStringArray SimulationCore::get_all_descendants
+    (
+        const String& id
+    ) const
     {
         PackedStringArray result;
 
@@ -251,6 +271,25 @@ namespace godot
         for(const auto& descendant_id:all_descendants)
         {
             result.append(String(descendant_id.c_str()));
+        }
+        return result;
+    }
+
+    PackedStringArray SimulationCore::get_ancestors
+    (
+        const String& id
+    ) const
+    {
+        PackedStringArray result;
+
+        std::vector<std::string> ancestors=organization_manager.get_ancestors
+        (
+            id.utf8().get_data()
+        );
+
+        for(const auto& ancestor_id:ancestors)
+        {
+            result.append(String(ancestor_id.c_str()));
         }
         return result;
     }
