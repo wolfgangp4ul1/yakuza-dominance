@@ -105,4 +105,26 @@ namespace godot
         return direct_subsidiaries;
     }
 
+    std::string OrganizationManager::get_ultimate_boss_house_id(const std::string& id) const
+    {
+        std::string current_id=id;
+
+        while(true)
+        {
+            auto i=organizations.find(current_id);
+
+            if(i==organizations.end())
+            {
+                return "";
+            }
+            
+            if(i->second.parent_organization_id=="")
+            {
+                return current_id;
+            }
+
+            current_id=i->second.parent_organization_id;
+        }
+    }
+
 }

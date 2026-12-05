@@ -26,5 +26,8 @@ namespace godot
             (
                 const std::string& id
             ) const;
+
+            std::string get_ultimate_boss_house_id(const std::string& id) const;
+
     };
 }

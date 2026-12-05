@@ -72,6 +72,11 @@ namespace godot
             D_METHOD("get_direct_subsidiaries","id"),
             &SimulationCore::get_direct_subsidiaries
         );
+        ClassDB::bind_method
+        (
+            D_METHOD("get_ultimate_boss_house_id","id"),
+            &SimulationCore::get_ultimate_boss_house_id
+        );
     }
 
     String SimulationCore::get_status_message() const
@@ -218,5 +223,14 @@ namespace godot
             result.append(String(subsidiary_id.c_str()));
         }
         return result;
+    }
+
+    String SimulationCore::get_ultimate_boss_house_id(const String& id) const
+    {
+        std::string ultimate_boss_house_id=organization_manager.get_ultimate_boss_house_id
+        (
+            id.utf8().get_data()
+        );
+        return String(ultimate_boss_house_id.c_str());
     }
 }

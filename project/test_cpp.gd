@@ -48,6 +48,10 @@ func _ready() -> void:
 	print("Dragon-kai Subsidiaries: ",simulation.get_direct_subsidiaries("org002"))
 	print("Neko-kai Subsidiaries: ",simulation.get_direct_subsidiaries("org006"),"\n")
 
+	print("Dragon-kai ultimate boss: ", simulation.get_ultimate_boss_house_id("org001"))
+	print("Neko-kai ultimate boss: ", simulation.get_ultimate_boss_house_id("org006"))
+	print("Yakuza-gumi ultimate boss: ",simulation.get_ultimate_boss_house_id("org001"))
+	print("Non-Existents ultimate boss: ", simulation.get_ultimate_boss_house_id("org999"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
