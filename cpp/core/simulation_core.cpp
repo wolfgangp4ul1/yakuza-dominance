@@ -9,36 +9,43 @@ namespace godot
             D_METHOD("get_status_message"),
             &SimulationCore::get_status_message
         );
+
         ClassDB::bind_method
         (
             D_METHOD("advance_month"),
             &SimulationCore::advance_month
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_current_year"),
             &SimulationCore::get_current_year
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_current_month"),
             &SimulationCore::get_current_month
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_turn_number"),
             &SimulationCore::get_turn_number
         );
+
         ClassDB::bind_method
         (
-            D_METHOD("intialize","year","month"),
+            D_METHOD("intialize","month","year"),
             &SimulationCore::intialize
         );
+
         ClassDB::bind_method
         (
             D_METHOD("load_scenario","file_path"),
             &SimulationCore::load_scenario
         );
+
         ClassDB::bind_method
         (
             D_METHOD
@@ -52,41 +59,49 @@ namespace godot
             ),
             &SimulationCore::create_organization
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_organization_count"),
             &SimulationCore::get_organization_count
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_organization_name","id"),
             &SimulationCore::get_organization_name
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_parent_organization_id","id"),
             &SimulationCore::get_parent_organization_id
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_direct_subsidiaries","id"),
             &SimulationCore::get_direct_subsidiaries
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_ultimate_boss_house_id","id"),
             &SimulationCore::get_ultimate_boss_house_id
         );
+
         ClassDB::bind_method
         (    
             D_METHOD("get_all_descendants","id"),
             &SimulationCore::get_all_descendants
         );
+
         ClassDB::bind_method
         (
             D_METHOD("get_ancestors","id"),
             &SimulationCore::get_ancestors
         );
+
         ClassDB::bind_method
         (
             D_METHOD
@@ -97,6 +112,7 @@ namespace godot
             ),
             &SimulationCore::submit_to_house
         );
+
         ClassDB::bind_method
         (
             D_METHOD
@@ -107,6 +123,7 @@ namespace godot
             ),
             &SimulationCore::transfer_allegiance
         );
+
         ClassDB::bind_method
         (
             D_METHOD
@@ -116,6 +133,34 @@ namespace godot
             ),
             &SimulationCore::declare_independence
         );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "create_character",
+                "id",
+                "family_name",
+                "given_name",
+                "birth_month",
+                "birth_year",
+                "location_id"
+            ),
+            &SimulationCore::create_character
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_count"),
+            &SimulationCore::get_character_count
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_name","id"),
+            &SimulationCore::get_character_name
+        );
+
     }
 
     String SimulationCore::get_status_message() const
@@ -142,15 +187,15 @@ namespace godot
         
         time_system.set_starting_date
         (
-            scenario.starting_year,
-            scenario.starting_month
+            scenario.starting_month,
+            scenario.starting_year
         );
         return true;
     }
 
-    void SimulationCore::intialize(int year,int month)
+    void SimulationCore::intialize(int month,int year)
     {
-        time_system.set_starting_date(year,month);
+        time_system.set_starting_date(month,year);
     }
 
     void SimulationCore::advance_month()
@@ -334,6 +379,7 @@ namespace godot
 
         return organization_manager.submit_to_house(organization,new_parent);
     }
+
     bool SimulationCore::transfer_allegiance
     (
         const String& organization_id,
@@ -345,10 +391,57 @@ namespace godot
 
         return organization_manager.transfer_allegiance(organization,new_parent);
     }
+
     bool SimulationCore::declare_independence(const String& organization_id)
     {
         std::string organization=organization_id.utf8().get_data();
 
         return organization_manager.declare_independence(organization);
     }
+
+    bool SimulationCore::create_character
+    (
+        const String & id,
+        const String & family_name,
+        const String & given_name,
+        int birth_month,
+        int birth_year,
+        const String& location_id
+    )
+    {
+        CharacterData character;
+
+        character.id= id.utf8().get_data();
+        character.family_name=family_name.utf8().get_data();
+        character.given_name=given_name.utf8().get_data();
+        
+        character.birth_month=birth_month;
+        character.birth_year=birth_year;
+
+        character.location_id=location_id.utf8().get_data();
+
+        return character_manager.create_character(character);
+    }
+
+    int SimulationCore::get_character_count() const
+    {
+        return static_cast<int>(character_manager.get_character_count());
+    }
+
+    String SimulationCore::get_character_name(const String& id) const
+    {
+        std::string character_id= id.utf8().get_data();
+
+        const CharacterData* character=character_manager.get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return "";
+        }
+
+        std::string full_name=character->family_name+" "+character->given_name;
+        
+        return String(full_name.c_str());
+    }
+
 }

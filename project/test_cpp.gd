@@ -22,6 +22,8 @@ func _ready() -> void:
 	print("After advancing: ",simulation.get_current_month(),"/",simulation.get_current_year())
 	print("Current turn:",simulation.get_turn_number(),"\n")
 	
+	print("\n\n\n\n ORGANIZATION TESTING\n")
+	
 	var created=simulation.create_organization("org001","Yakuza-gumi","YAKUZA", "BOSS_HOUSE","")
 	print("Organization created: ",created)
 	
@@ -64,8 +66,19 @@ func _ready() -> void:
 	print("Dragon-Kai Declares independence from Yakuza-gumi: ",simulation.declare_independence("org002"))
 	print("Checking ancestors of Elephant-gumi",simulation.get_ancestors("org004"),"\n")
 
-
-
+	print("\n\n\n\n CHARACTER TESTING\n")
+	
+	var character_created=simulation.create_character(
+		"char001",
+		"Sato",
+		"Takeshi",
+		5,
+		1920,
+		"namba")
+	
+	print("Character created: ", character_created)
+	print("Character count: ", simulation.get_character_count())
+	print("Character name: ", simulation.get_character_name("char001"))
 
 
 

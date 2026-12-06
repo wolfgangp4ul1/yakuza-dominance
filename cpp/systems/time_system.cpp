@@ -2,10 +2,10 @@
 
 namespace godot
 {
-    void TimeSystem::set_starting_date(int year, int month) 
+    void TimeSystem::set_starting_date(int month, int year) 
     {
-        current_year=year;
         current_month=month;
+        current_year=year;
         turn_number=0;
     }
 
