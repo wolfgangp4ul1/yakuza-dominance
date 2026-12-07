@@ -161,6 +161,43 @@ namespace godot
             &SimulationCore::get_character_name
         );
 
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "recruit_character",
+                "character_id",
+                "organization_id"
+            ),
+            &SimulationCore::recruit_character
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_member_organization_id",
+                "character_id"
+            ),
+            &SimulationCore::get_member_organization_id
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD("get_membership_count"),
+            &SimulationCore::get_membership_count
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_organization_member_count",
+                "organization_id"
+            ),
+            &SimulationCore::get_organization_member_count
+        );
+
     }
 
     String SimulationCore::get_status_message() const
@@ -442,6 +479,69 @@ namespace godot
         std::string full_name=character->family_name+" "+character->given_name;
         
         return String(full_name.c_str());
+    }
+
+    bool SimulationCore::recruit_character
+    (
+        const String& character_id,
+        const String& organization_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string org_id=organization_id.utf8().get_data();
+
+        if(character_manager.get_character(char_id)==nullptr)
+        {
+            return false;
+        }
+
+        if(organization_manager.get_organization(org_id)==nullptr)
+        {
+            return false;
+        }
+
+        if(membership_manager.has_membership(char_id))
+        {
+            return false;
+        }
+
+        return membership_manager.create_membership
+        (
+            char_id,
+            org_id
+        );
+    }
+
+    String SimulationCore::get_member_organization_id
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        const MembershipData* membership=membership_manager.get_membership(char_id);
+
+        if(membership==nullptr)
+        {
+            return "";
+        }
+
+        return String(membership->organization_id.c_str());
+    }
+
+    int SimulationCore::get_membership_count() const
+    {
+        return membership_manager.get_membership_count();
+    }
+
+    int SimulationCore::get_organization_member_count
+    (
+        const String& organization_id
+    ) const
+    {
+        std::string org_id=organization_id.utf8().get_data();
+
+        return membership_manager.get_organization_member_count(org_id);
     }
 
 }

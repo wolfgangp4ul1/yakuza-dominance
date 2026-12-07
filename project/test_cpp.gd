@@ -79,7 +79,14 @@ func _ready() -> void:
 	print("Character created: ", character_created)
 	print("Character count: ", simulation.get_character_count())
 	print("Character name: ", simulation.get_character_name("char001"))
-
+	
+	print("\n\n\n\n MEMBERSHIP TESTING\n")
+	
+	print("Recruitment successful: ", simulation.recruit_character("char001", "org001"))
+	print("Member organization: ", simulation.get_member_organization_id("char001"))
+	print("Total memberships: ", simulation.get_membership_count())
+	print("Organization members: ", simulation.get_organization_member_count("org001"))
+	print("Duplicate recruitment: ", simulation.recruit_character("char001", "org001"))
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

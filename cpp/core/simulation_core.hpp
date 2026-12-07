@@ -6,6 +6,7 @@
 #include "scenarios/scenario_loader.hpp"
 #include "organizations/organization_manager.hpp"
 #include "characters/character_manager.hpp"
+#include "memberships/membership_manager.hpp"
 
 namespace godot
 {
@@ -19,6 +20,8 @@ namespace godot
             OrganizationManager organization_manager;
             
             CharacterManager character_manager;
+
+            MembershipManager membership_manager;
 
             ScenarioLoader scenario_loader;
 
@@ -88,6 +91,24 @@ namespace godot
             int get_character_count() const;
 
             String get_character_name(const String& id) const;
+
+            bool recruit_character
+            (
+                const String& character_id,
+                const String& organization_id
+            );
+
+            int get_membership_count() const;
+
+            int get_organization_member_count
+            (
+                const String& organization_id
+            ) const;
+
+            String get_member_organization_id
+            (
+                const String& character_id
+            ) const;
 
     };
 }
