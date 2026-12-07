@@ -6,7 +6,7 @@ namespace godot
 {
     enum class MembershipRank
     {
-        ASSOSCIATE
+        ASSOCIATE
     };
 
     struct MembershipData
@@ -14,7 +14,7 @@ namespace godot
         std::string character_id;
         std::string organization_id;
 
-        MembershipRank rank= MembershipRank::ASSOSCIATE;
+        MembershipRank rank= MembershipRank::ASSOCIATE;
 
         int completed_jobs=0;
         bool is_proven=false;
