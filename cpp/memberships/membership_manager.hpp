@@ -11,7 +11,11 @@ namespace godot
     {
         private:
             std::unordered_map<std::string,MembershipData> memberships;
-        
+
+            std::unordered_map<std::string,std::string> active_memberships;
+
+            int next_membership_id=1;
+            
         public:
             bool create_membership
             (

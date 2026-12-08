@@ -39,18 +39,60 @@ namespace godot
         PROVEN
     };
 
+    enum class MembershipStatus
+    {
+        ACTIVE,
+        LEFT,
+        EXPELLED,
+        DECEASED,
+    };
+
+    enum class LeaveRequestStatus
+    {
+        NONE,
+        PENDING,
+        APPROVED,
+        DENIED
+    };
+
+    enum class LeaveDecision
+    {
+        NONE,
+        ACCEPT_TRIBUTE,
+        DEMAND_YUBITSUME,
+        DEMAND_BOTH,
+        PUNISH_FOR_REQUEST,
+        REFUSE
+    };
+
     struct MembershipData
     {
+        std::string membership_id;
         std::string character_id;
         std::string organization_id;
 
         MembershipRank rank= MembershipRank::ASSOCIATE;
         MembershipLineage lineage=MembershipLineage::NONE;
         AssociateStatus associate_status= AssociateStatus::PROBATIONARY;
+        MembershipStatus membership_status=MembershipStatus::ACTIVE;
+
+        LeaveRequestStatus leave_request_status=LeaveRequestStatus::NONE;
+        LeaveDecision leave_decision=LeaveDecision::NONE;
 
         int completed_jobs=0;
 
         int proven_month=0;
         int proven_year=0;
+
+        int leave_request_month=0;
+        int leave_request_year=0;
+
+        int departure_month=0;
+        int departure_year=0;
+
+        long long retirement_tribute=0;
+
+        bool yubitsume_required=false;
+        bool yubitsume_completed=false;
     };
 }

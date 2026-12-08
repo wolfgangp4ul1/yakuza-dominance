@@ -13,18 +13,41 @@ namespace godot
             return false;
         }
 
+        if
+        (
+            active_memberships.find(character_id)!=
+            active_memberships.end()
+        )
+        {
+            return false;
+        }
+
         MembershipData membership;
 
+        membership.membership_id="membership_"+std::to_string(next_membership_id);
         membership.character_id=character_id;
         membership.organization_id=organization_id;
 
         auto result=memberships.emplace
         (
-            character_id,
+            membership.membership_id,
             membership
         );
 
-        return result.second;
+        if(!result.second)
+        {
+            return false;
+        }
+
+        active_memberships.emplace
+        (
+            character_id,
+            membership.membership_id
+        );
+
+        next_membership_id++;
+
+        return true;
     }
 
     const MembershipData* MembershipManager::get_membership
@@ -32,14 +55,21 @@ namespace godot
         const std::string& character_id
     ) const
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
 
-        if(member==memberships.end())
+        if(active==active_memberships.end())
         {
             return nullptr;
         }
         
-        return &member->second;
+        auto membership=memberships.find(active->second);
+
+        if(membership==memberships.end())
+        {
+            return nullptr;
+        }
+        
+        return &membership->second;
     }
 
     int MembershipManager::get_membership_count() const
@@ -54,9 +84,16 @@ namespace godot
     {
         int count=0;
 
-        for(const auto& [character_id,membership]:memberships)
+        for(const auto& entry:active_memberships)
         {
-            if(membership.organization_id==organization_id)
+            auto membership=memberships.find(entry.second);
+
+            if(membership==memberships.end())
+            {
+                continue;
+            }
+
+            if(membership->second.organization_id==organization_id)
             {
                 count++;
             }
@@ -70,7 +107,7 @@ namespace godot
         const std::string& character_id
     ) const
     {
-        return memberships.find(character_id)!=memberships.end();
+        return active_memberships.find(character_id)!=active_memberships.end();
     }
 
     bool MembershipManager::mark_associate_proven
@@ -80,7 +117,14 @@ namespace godot
         int year
     )
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
 
         if(member==memberships.end())
         {
@@ -121,7 +165,14 @@ namespace godot
         const std::string& character_id
     )
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
 
         if(member==memberships.end())
         {
@@ -151,7 +202,14 @@ namespace godot
         const std::string& character_id
     )
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
 
         if(member==memberships.end())
         {
@@ -188,7 +246,14 @@ namespace godot
         const std::string& character_id
     )
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
 
         if(member==memberships.end())
         {
@@ -219,7 +284,14 @@ namespace godot
         MembershipRank new_rank
     )
     {
-        auto member=memberships.find(character_id);
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
 
         if(member==memberships.end())
         {
