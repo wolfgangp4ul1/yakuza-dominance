@@ -72,4 +72,221 @@ namespace godot
     {
         return memberships.find(character_id)!=memberships.end();
     }
+
+    bool MembershipManager::mark_associate_proven
+    (
+        const std::string& character_id,
+        int month,
+        int year
+    )
+    {
+        auto member=memberships.find(character_id);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.rank!=MembershipRank::ASSOCIATE)
+        {
+            return false;
+        }
+
+        if(membership.associate_status!=AssociateStatus::PROBATIONARY)
+        {
+            return false;
+        }
+        
+        if
+        (
+            month<1 ||
+            month>12 ||
+            year <1
+        )
+        {
+            return false;
+        }
+
+        membership.associate_status=AssociateStatus::PROVEN;
+        membership.proven_month=month;
+        membership.proven_year=year;
+
+        return true;
+    }
+
+    bool MembershipManager::initiate_associate
+    (
+        const std::string& character_id
+    )
+    {
+        auto member=memberships.find(character_id);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.rank!=MembershipRank::ASSOCIATE)
+        {
+            return false;
+        }
+
+        if(membership.associate_status!=AssociateStatus::PROVEN)
+        {
+            return false;
+        }
+
+        membership.rank=MembershipRank::WAKASHU;
+        membership.lineage=MembershipLineage::CHILD;
+
+        return true;
+    }
+
+    bool MembershipManager::promote_linear_rank
+    (
+        const std::string& character_id
+    )
+    {
+        auto member=memberships.find(character_id);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.lineage!=MembershipLineage::CHILD)
+        {
+            return false;
+        }
+
+        switch(membership.rank)
+        {
+            case MembershipRank::WAKASHU:
+            {
+                membership.rank=MembershipRank::KANBU;
+                return true;    
+            }
+            case MembershipRank::KANBU:
+            {
+                membership.rank=MembershipRank::SENIOR_KANBU;
+                return true;
+            }
+            default:
+                return false;
+        }
+
+    }
+
+    bool MembershipManager::conduct_brother_cup
+    (
+        const std::string& character_id
+    )
+    {
+        auto member=memberships.find(character_id);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.rank!=MembershipRank::SENIOR_KANBU)
+        {
+            return false;
+        }
+
+        if(membership.lineage!=MembershipLineage::CHILD)
+        {
+            return false;
+        }
+
+        membership.rank=MembershipRank::SHATEI;
+        membership.lineage=MembershipLineage::BROTHER;
+
+        return true;
+    }
+
+    bool MembershipManager::appoint_special_rank
+    (
+        const std::string& character_id,
+        MembershipRank new_rank
+    )
+    {
+        auto member=memberships.find(character_id);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        switch(membership.lineage)
+        {
+            case MembershipLineage::CHILD:
+            {
+                if
+                (
+                    membership.rank!=MembershipRank::SENIOR_KANBU &&
+                    membership.rank!=MembershipRank::FUKU_HONBUCHO &&
+                    membership.rank!=MembershipRank::WAKA_HOSA &&
+                    membership.rank!=MembershipRank::WAKAGASHIRA 
+                )
+                {
+                    return false;
+                }
+
+                switch(new_rank)
+                {
+                    case MembershipRank::FUKU_HONBUCHO:
+                    case MembershipRank::WAKA_HOSA:
+                    case MembershipRank::WAKAGASHIRA:
+                        membership.rank=new_rank;
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+            
+            case MembershipLineage::BROTHER:
+            {
+                if
+                (
+                    membership.rank!=MembershipRank::SHATEI &&
+                    membership.rank!=MembershipRank::HONBUCHO &&
+                    membership.rank!=MembershipRank::SHATEIGASHIRA &&
+                    membership.rank!=MembershipRank::KOMON &&
+                    membership.rank!=MembershipRank::SENIOR_KOMON &&
+                    membership.rank!=MembershipRank::KAIKEI &&
+                    membership.rank!=MembershipRank::SHINGIIN
+                )
+                {
+                    return false;
+                }
+
+                switch(new_rank)
+                {
+                    case MembershipRank::HONBUCHO:
+                    case MembershipRank::SHATEIGASHIRA:
+                    case MembershipRank::KOMON:
+                    case MembershipRank::SENIOR_KOMON:
+                    case MembershipRank::KAIKEI:
+                    case MembershipRank::SHINGIIN:
+                        membership.rank=new_rank;
+                        return true;
+                    default:
+                        return false;
+                }
+            }
+            default:
+                return false;
+        }
+    }
 }

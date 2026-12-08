@@ -110,5 +110,32 @@ namespace godot
                 const String& character_id
             ) const;
 
+            bool mark_associate_proven
+            (
+                const String& character_id,
+                int month,
+                int year
+            );
+
+            bool initiate_associate
+            (
+                const String& character_id
+            );
+
+            bool promote_linear_rank
+            (
+                const String& character_id
+            );
+
+            bool conduct_brother_cup
+            (
+                const String& character_id
+            );
+
+            bool appoint_special_rank
+            (
+                const String& character_id,
+                const String& new_rank
+            );
     };
 }

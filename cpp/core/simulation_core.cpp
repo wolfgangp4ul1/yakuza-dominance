@@ -198,6 +198,59 @@ namespace godot
             &SimulationCore::get_organization_member_count
         );
 
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "mark_associate_proven",
+                "character_id",
+                "month",
+                "year"
+            ),
+            &SimulationCore::mark_associate_proven
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "initiate_associate",
+                "character_id"
+            ),
+            &SimulationCore::initiate_associate
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "promote_linear_rank",
+                "character_id"
+            ),
+            &SimulationCore::promote_linear_rank
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "conduct_brother_cup",
+                "character_id"
+            ),
+            &SimulationCore::conduct_brother_cup
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "appoint_special_rank",
+                "character_id",
+                "new_rank"
+            ),
+            &SimulationCore::appoint_special_rank
+        );
+
     }
 
     String SimulationCore::get_status_message() const
@@ -542,6 +595,108 @@ namespace godot
         std::string org_id=organization_id.utf8().get_data();
 
         return membership_manager.get_organization_member_count(org_id);
+    }
+
+    bool SimulationCore::mark_associate_proven
+    (
+            const String& character_id,
+            int month,
+            int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return membership_manager.mark_associate_proven
+        (
+            char_id,
+            month,
+            year
+        );
+    }
+
+    bool SimulationCore::initiate_associate
+    (
+        const String& character_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return membership_manager.initiate_associate(char_id);
+    }
+
+    bool SimulationCore::promote_linear_rank
+    (
+        const String& character_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return membership_manager.promote_linear_rank(char_id);
+    }
+
+    bool SimulationCore::conduct_brother_cup
+    (
+        const String& character_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return membership_manager.conduct_brother_cup(char_id);
+    }
+
+    bool SimulationCore::appoint_special_rank
+    (
+        const String& character_id,
+        const String& new_rank
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string n_rank=new_rank.utf8().get_data();
+
+        MembershipRank rank;
+
+        if(n_rank=="FUKU_HONBUCHO")
+        {
+            rank=MembershipRank::FUKU_HONBUCHO;
+        }
+        else if(n_rank=="WAKA_HOSA")
+        {   
+            rank=MembershipRank::WAKA_HOSA;
+        }
+        else if(n_rank=="WAKAGASHIRA")
+        {
+            rank=MembershipRank::WAKAGASHIRA;
+        }
+        else if(n_rank=="HONBUCHO")
+        {
+            rank=MembershipRank::HONBUCHO;
+        }
+        else if(n_rank=="SHATEIGASHIRA")
+        {
+            rank=MembershipRank::SHATEIGASHIRA;
+        }
+        else if(n_rank=="KOMON")
+        {
+            rank=MembershipRank::KOMON;
+        }
+        else if(n_rank=="SENIOR_KOMON")
+        {
+            rank=MembershipRank::SENIOR_KOMON;
+        }
+        else if(n_rank=="KAIKEI")
+        {
+            rank=MembershipRank::KAIKEI;
+        }
+        else if(n_rank=="SHINGIIN")
+        {
+            rank=MembershipRank::SHINGIIN;
+        }
+        else
+        {
+            return false;
+        }
+
+        return membership_manager.appoint_special_rank(char_id,rank);
     }
 
 }
