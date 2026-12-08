@@ -88,6 +88,68 @@ func _ready() -> void:
 	print("Organization members: ", simulation.get_organization_member_count("org001"))
 	print("Duplicate recruitment: ", simulation.recruit_character("char001", "org001"))
 
+	print("\n--- MEMBERSHIP LIFECYCLE TESTING ---\n")
+
+# Associate verification
+	print(
+		"Initiate unproven associate: ",
+		simulation.initiate_associate("char001")
+	)
+
+	print(
+		"Mark associate proven: ",
+		simulation.mark_associate_proven(
+			"char001",
+			simulation.get_current_month(),
+			simulation.get_current_year()
+			)
+		)
+
+	# Initiation
+	print(
+		"Initiate associate: ",
+		simulation.initiate_associate("char001")
+	)
+
+	# Linear promotions
+	print(
+		"Promote to Kanbu: ",
+		simulation.promote_linear_rank("char001")
+	)
+
+	print(
+		"Promote to Senior Kanbu: ",
+		simulation.promote_linear_rank("char001")
+	)
+
+	# Invalid promotion
+	print(
+		"Promote beyond Senior Kanbu: ",
+		simulation.promote_linear_rank("char001")
+	)
+
+	# Brother cup ceremony
+	print(
+		"Conduct brother cup: ",
+		simulation.conduct_brother_cup("char001")
+	)
+
+	# Invalid repeated ceremony
+	print("Repeat brother cup: ",
+		simulation.conduct_brother_cup("char001")
+	)
+
+	# Special rank appointment
+	print(
+		"Appoint Honbucho: ",
+		simulation.appoint_special_rank("char001", "HONBUCHO")
+	)
+
+	# Invalid lineage appointment
+	print(
+		"Appoint Fuku-Honbucho: ",
+		simulation.appoint_special_rank("char001", "FUKU_HONBUCHO")
+	)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
