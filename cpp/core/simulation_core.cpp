@@ -251,6 +251,44 @@ namespace godot
             &SimulationCore::appoint_special_rank
         );
 
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "request_leave",
+                "character_id",
+                "tribute",
+                "month",
+                "year"
+            ),
+            &SimulationCore::request_leave
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "resolve_leave_request",
+                "character_id",
+                "decision"
+                "month",
+                "year"
+            ),
+            &SimulationCore::resolve_leave_request
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "complete_yubitsume",
+                "character_id",
+                "month",
+                "year"
+            ),
+            &SimulationCore::complete_yubitsume
+        );
+
     }
 
     String SimulationCore::get_status_message() const
@@ -699,4 +737,120 @@ namespace godot
         return membership_manager.appoint_special_rank(char_id,rank);
     }
 
+    bool SimulationCore::request_leave
+    (
+        const String& character_id,
+        long long tribute,
+        int month,
+        int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return membership_manager.request_leave
+        (
+            char_id,
+            tribute,
+            month,
+            year
+        );
+    }
+
+    bool SimulationCore::resolve_leave_request
+    (
+        const String& character_id,
+        const String& decision,
+        int month,
+        int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string decision_value=decision.utf8().get_data();
+
+        LeaveDecision leave_decision;
+
+        if(decision_value=="ACCEPT_TRIBUTE")
+        {
+            leave_decision=LeaveDecision::ACCEPT_TRIBUTE;
+        }
+        else if(decision_value=="DEMAND_YUBITSUME")
+        {
+            leave_decision=LeaveDecision::DEMAND_YUBITSUME;
+        }
+        else if(decision_value=="DEMAND_BOTH")
+        {
+            leave_decision=LeaveDecision::DEMAND_BOTH;
+        }
+        else if(decision_value=="PUNISH_FOR_REQUEST")
+        {
+            leave_decision=LeaveDecision::PUNISH_FOR_REQUEST;
+        }
+        else if(decision_value=="REFUSE")
+        {
+            leave_decision=LeaveDecision::REFUSE;
+        }
+        else
+        {
+            return false;
+        }
+
+
+        return membership_manager.resolve_leave_request
+        (
+            char_id,
+            leave_decision,
+            month,
+            year
+        );
+    }
+
+    bool SimulationCore::complete_yubitsume
+    (
+        const String& character_id,
+        int month,
+        int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        const MembershipData* membership=membership_manager.get_membership(char_id);
+
+        if(membership==nullptr)
+        {
+            return false;
+        }
+
+        if(membership->membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+
+        if(!membership->yubitsume_required)
+        {
+            return false;
+        }
+
+        if(membership->yubitsume_completed)
+        {
+            return false;
+        }
+
+        if
+        (
+            !character_manager.complete_yubitsume
+            (
+                char_id,
+                month,
+                year
+            )
+        )
+        {
+            return false;
+        }
+
+        return membership_manager.mark_yubitsume_completed
+        (
+            char_id
+        );
+    }
 }

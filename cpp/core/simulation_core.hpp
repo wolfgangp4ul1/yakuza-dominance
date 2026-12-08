@@ -137,5 +137,28 @@ namespace godot
                 const String& character_id,
                 const String& new_rank
             );
+
+            bool request_leave
+            (
+                const String& character_id,
+                long long tribute,
+                int month,
+                int year
+            );
+
+            bool resolve_leave_request
+            (
+                const String& character_id,
+                const String& decision,
+                int month,
+                int year
+            );
+            
+            bool complete_yubitsume
+            (
+                const String& character_id,
+                int month,
+                int year
+            );
     };
 }

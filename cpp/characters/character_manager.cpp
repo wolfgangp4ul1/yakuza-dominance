@@ -33,4 +33,44 @@ namespace godot
     {
         return characters.size();
     }
+
+    bool CharacterManager::complete_yubitsume
+    (
+        const std::string& character_id,
+        int month,
+        int year
+    )
+    {
+        auto character=characters.find(character_id);
+
+        if(character==characters.end())
+        {
+            return false;
+        }
+
+        CharacterData& data=character->second;
+
+        if(month<1 || month>12 || year<1)
+        {
+            return false;
+        }
+
+        if(!data.is_alive)
+        {
+            return false;
+        }
+
+        if
+        (
+            data.yubitsume_count<0||
+            data.yubitsume_count>=8
+        )
+        {
+            return false;
+        }
+
+        data.yubitsume_count++;
+
+        return true;
+    }
 }

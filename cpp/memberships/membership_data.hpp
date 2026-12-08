@@ -87,11 +87,15 @@ namespace godot
         int leave_request_month=0;
         int leave_request_year=0;
 
+        int leave_decision_month=0;
+        int leave_decision_year=0;
+
         int departure_month=0;
         int departure_year=0;
 
         long long retirement_tribute=0;
 
+        bool tribute_accepted=false;
         bool yubitsume_required=false;
         bool yubitsume_completed=false;
     };

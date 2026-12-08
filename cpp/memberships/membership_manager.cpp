@@ -361,4 +361,187 @@ namespace godot
                 return false;
         }
     }
+    
+    bool MembershipManager::request_leave
+    (
+        const std::string& character_id,
+        long long tribute,
+        int month,
+        int year
+    )
+    {
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+
+        if
+        (
+            membership.leave_request_status==LeaveRequestStatus::PENDING ||
+            membership.leave_request_status==LeaveRequestStatus::APPROVED
+        )
+        {
+            return false;
+        }
+
+        if(tribute<=0)
+        {
+            return false;
+        }
+
+        if(month<1 || month>12 || year<1)
+        {
+            return false;
+        }
+
+        membership.leave_request_status=LeaveRequestStatus::PENDING;
+        membership.leave_request_month=month;
+        membership.leave_request_year=year;
+        membership.retirement_tribute=tribute;
+
+        return true;
+    }
+
+    bool MembershipManager::resolve_leave_request
+    (
+        const std::string& character_id,
+        LeaveDecision decision,
+        int month,
+        int year
+    )
+    {
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+        
+        if(membership.leave_request_status!=LeaveRequestStatus::PENDING)
+        {
+            return false;
+        }
+
+        if(month<1 || month>12 || year<1)
+        {
+            return false;
+        }
+
+        membership.leave_decision_month=month;
+        membership.leave_decision_year=year;
+
+        switch(decision)
+        {
+            case LeaveDecision::ACCEPT_TRIBUTE:
+            {
+                membership.leave_request_status=LeaveRequestStatus::APPROVED;
+                membership.leave_decision=decision;
+                membership.tribute_accepted=true;
+                return true;
+            }
+            case LeaveDecision::DEMAND_YUBITSUME:
+            {
+                membership.leave_request_status=LeaveRequestStatus::APPROVED;
+                membership.leave_decision=decision;
+                membership.yubitsume_required=true;
+                return true;
+            }
+            case LeaveDecision::DEMAND_BOTH:
+            {
+                membership.leave_request_status=LeaveRequestStatus::APPROVED;
+                membership.leave_decision=decision;
+                membership.tribute_accepted=true;
+                membership.yubitsume_required=true;
+                return true;
+            }
+            case LeaveDecision::PUNISH_FOR_REQUEST:
+            {
+                membership.leave_request_status=LeaveRequestStatus::DENIED;
+                membership.leave_decision=decision;
+                membership.yubitsume_required=true;
+                return true;
+            }
+            case LeaveDecision::REFUSE:
+            {
+                membership.leave_request_status=LeaveRequestStatus::DENIED;
+                membership.leave_decision=decision;
+                return true;
+            }
+            default:
+                return false;
+        }
+    }
+
+    bool MembershipManager::mark_yubitsume_completed
+    (
+        const std::string& character_id
+    )
+    {
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+
+        if(!membership.yubitsume_required)
+        {
+            return false;
+        }
+
+        if(membership.yubitsume_completed)
+        {
+            return false;
+        }
+
+        membership.yubitsume_completed=true;
+        membership.yubitsume_required=false;
+
+        return true;
+    }
+
 }

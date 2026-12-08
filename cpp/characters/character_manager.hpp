@@ -15,7 +15,16 @@ namespace godot
         
         public:
             bool create_character(const CharacterData& character);
+
             const CharacterData* get_character(const std::string& id) const;
+
             std::size_t get_character_count() const;
+
+            bool complete_yubitsume
+            (
+                const std::string& character_id,
+                int month,
+                int year
+            );
     };
 }

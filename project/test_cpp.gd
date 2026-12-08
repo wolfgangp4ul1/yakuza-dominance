@@ -150,6 +150,65 @@ func _ready() -> void:
 		"Appoint Fuku-Honbucho: ",
 		simulation.appoint_special_rank("char001", "FUKU_HONBUCHO")
 	)
+	
+	print("\n--- LEAVE REQUEST TESTING ---\n")
+
+# Submit a retirement request
+	var leave_requested = simulation.request_leave(
+	"char001",
+	5000,
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Leave request submitted: ", leave_requested)
+
+# Attempt duplicate request (should fail)
+	var duplicate_request = simulation.request_leave(
+	"char001",
+	5000,
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Duplicate leave request: ", duplicate_request)
+
+
+# Advance to the next month for the boss's decision
+	simulation.advance_month()
+
+	print("\n--- LEAVE DECISION TESTING ---\n")
+
+# Boss demands both tribute and yubitsume
+	var leave_resolved = simulation.resolve_leave_request(
+	"char001",
+	"DEMAND_BOTH",
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Leave request resolved: ", leave_resolved)
+
+
+	print("\n--- YUBITSUME TESTING ---\n")
+
+# Complete the demanded ritual
+	var yubitsume_completed = simulation.complete_yubitsume(
+	"char001",
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Yubitsume completed: ", yubitsume_completed)
+
+# Attempt to complete the same ritual again (should fail)
+	var duplicate_yubitsume = simulation.complete_yubitsume(
+	"char001",
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Duplicate yubitsume completion: ", duplicate_yubitsume)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -15,7 +15,7 @@ namespace godot
             std::unordered_map<std::string,std::string> active_memberships;
 
             int next_membership_id=1;
-            
+
         public:
             bool create_membership
             (
@@ -67,5 +67,24 @@ namespace godot
                 const std::string& character_id,
                 MembershipRank new_rank
             );
+
+            bool request_leave
+            (
+                const std::string& character_id,
+                long long tribute,
+                int month,
+                int year
+            );
+
+            bool resolve_leave_request
+            (
+                const std::string& character_id,
+                LeaveDecision decision,
+                int month,
+                int year
+            );
+
+            bool mark_yubitsume_completed(const std::string& character_id);
+
     };
 }

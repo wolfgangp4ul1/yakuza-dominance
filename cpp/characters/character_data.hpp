@@ -15,6 +15,7 @@ namespace godot
         
         std::string location_id;
 
+        int yubitsume_count=0;
         bool is_alive=true;
     };
 }
