@@ -50,6 +50,58 @@ namespace godot
         return true;
     }
 
+    bool MembershipManager::create_former_member_membership
+    (
+        const std::string& character_id,
+        const std::string& organization_id
+    )
+    {
+        if(character_id.empty()||organization_id.empty())
+        {
+            return false;
+        }
+
+        if
+        (
+            active_memberships.find(character_id)!=
+            active_memberships.end()
+        )
+        {
+            return false;
+        }
+
+        MembershipData membership;
+
+        membership.membership_id="membership_"+std::to_string(next_membership_id);
+        membership.character_id=character_id;
+        membership.organization_id=organization_id;
+        membership.rank=MembershipRank::WAKASHU;
+        membership.lineage=MembershipLineage::CHILD;
+        membership.associate_status=AssociateStatus::PROVEN;
+
+        auto result=memberships.emplace
+        (
+            membership.membership_id,
+            membership
+        );
+
+        if(!result.second)
+        {
+            return false;
+        }
+
+        active_memberships.emplace
+        (
+            character_id,
+            membership.membership_id
+        );
+
+        next_membership_id++;
+
+        return true;
+
+    }
+
     const MembershipData* MembershipManager::get_membership
     (
         const std::string& character_id
@@ -623,4 +675,46 @@ namespace godot
         return true;
     }
 
+    bool MembershipManager::expel_member
+    (
+        const std::string& character_id,
+        int month,
+        int year
+    )
+    {
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
+        
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+
+        if(month<1||month>12||year<1)
+        {
+            return false;
+        }
+
+        membership.membership_status=MembershipStatus::EXPELLED;
+        membership.departure_month=month;
+        membership.departure_year=year;
+
+        active_memberships.erase(active);
+
+        return true;
+
+    }
 }

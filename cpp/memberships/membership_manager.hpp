@@ -23,6 +23,12 @@ namespace godot
                 const std::string& organization_id
             );
 
+            bool create_former_member_membership
+            (
+                const std::string& character_id,
+                const std::string& organization_id
+            );
+
             const MembershipData* get_membership
             (
                 const std::string& character_id
@@ -87,6 +93,13 @@ namespace godot
             bool mark_yubitsume_completed(const std::string& character_id);
 
             bool finalize_retirement
+            (
+                const std::string& character_id,
+                int month,
+                int year
+            );
+
+            bool expel_member
             (
                 const std::string& character_id,
                 int month,

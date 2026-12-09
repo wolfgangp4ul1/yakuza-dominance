@@ -98,6 +98,12 @@ namespace godot
                 const String& organization_id
             );
 
+            bool recruit_former_member
+            (
+                const String& character_id,
+                const String& organization_id
+            );
+
             int get_membership_count() const;
 
             int get_organization_member_count
@@ -162,6 +168,13 @@ namespace godot
             );
 
             bool finalize_retirement
+            (
+                const String& character_id,
+                int month,
+                int year
+            );
+
+            bool expel_member
             (
                 const String& character_id,
                 int month,

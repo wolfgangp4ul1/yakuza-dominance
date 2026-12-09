@@ -300,6 +300,29 @@ namespace godot
             ),
             &SimulationCore::finalize_retirement
         );
+        
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "expel_member",
+                "character_id",
+                "month",
+                "year"
+            ),
+            &SimulationCore::expel_member
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "recruit_former_member",
+                "character_id",
+                "organization_id"
+            ),
+            &SimulationCore::recruit_former_member
+        );
 
     }
 
@@ -622,6 +645,50 @@ namespace godot
         );
     }
 
+    bool SimulationCore::recruit_former_member
+    (
+        const String& character_id,
+        const String& organization_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string org_id=organization_id.utf8().get_data();
+
+        const CharacterData* character=character_manager.get_character(char_id);
+
+        if(character==nullptr)
+        {
+            return false;
+        }
+
+        if(!character->is_alive)
+        {
+            return false;
+        }
+
+        if(character->has_retired)
+        {
+            return false;
+        }
+
+        if(organization_manager.get_organization(org_id)==nullptr)
+        {
+            return false;
+        }
+
+        if(membership_manager.has_membership(char_id))
+        {
+            return false;
+        }
+        
+        return membership_manager.create_former_member_membership
+        (
+            char_id,
+            org_id
+        );
+
+    }
+
     String SimulationCore::get_member_organization_id
     (
         const String& character_id
@@ -909,5 +976,34 @@ namespace godot
 
         return character_manager.mark_character_retired(char_id);
 
+    }
+
+    bool SimulationCore::expel_member
+    (
+        const String& character_id,
+        int month,
+        int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        const CharacterData* character=character_manager.get_character(char_id);
+
+        if
+        (
+            character==nullptr ||
+            !character->is_alive ||
+            character->has_retired
+        )
+        {
+            return false;
+        }
+
+        return membership_manager.expel_member
+        (
+            char_id,
+            month,
+            year
+        );
     }
 }

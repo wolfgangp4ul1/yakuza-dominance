@@ -80,6 +80,17 @@ func _ready() -> void:
 	print("Character count: ", simulation.get_character_count())
 	print("Character name: ", simulation.get_character_name("char001"))
 	
+	simulation.create_character(
+	"char002",
+	"Tanaka",
+	"Kenji",
+	5,
+	1920,
+    "namba"
+	)
+
+	simulation.recruit_character("char002", "org001")
+	
 	print("\n\n\n\n MEMBERSHIP TESTING\n")
 	
 	print("Recruitment successful: ", simulation.recruit_character("char001", "org001"))
@@ -235,6 +246,37 @@ func _ready() -> void:
 	simulation.recruit_character("char001", "org002")
 	)
 	
+	print("\n--- EXPULSION TESTING ---\n")
+
+	var expelled = simulation.expel_member(
+		"char002",
+		simulation.get_current_month(),
+		simulation.get_current_year()
+	)
+	print("Member expelled: ", expelled)
+
+	var duplicate_expel = simulation.expel_member(
+		"char002",
+		simulation.get_current_month(),
+		simulation.get_current_year()
+	)
+	print("Duplicate expulsion: ", duplicate_expel)
+
+	#print("Can expelled member join another organization: ",
+	#	simulation.recruit_character("char002", "org002")
+	#)
+	
+	print("\n--- FORMER MEMBER RECRUITMENT TESTING ---\n")
+
+	print(
+		"Former member recruited: ",
+		simulation.recruit_former_member("char002", "org002")
+	)
+
+	print(
+		"Former member recruited again: ",
+		simulation.recruit_former_member("char002", "org001")
+	)
 	
 	
 	
