@@ -676,6 +676,18 @@ namespace godot
             return false;
         }
 
+        if
+        (
+            membership_manager.was_expelled_from_organization
+            (
+                char_id,
+                org_id
+            )
+        )
+        {
+            return false;
+        }
+
         if(membership_manager.has_membership(char_id))
         {
             return false;

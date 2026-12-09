@@ -106,5 +106,11 @@ namespace godot
                 int year
             );
 
+            bool was_expelled_from_organization
+            (
+                const std::string& character_id,
+                const std::string& organization_id
+            ) const;
+            
     };
 }

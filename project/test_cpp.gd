@@ -269,14 +269,24 @@ func _ready() -> void:
 	print("\n--- FORMER MEMBER RECRUITMENT TESTING ---\n")
 
 	print(
-		"Former member recruited: ",
-		simulation.recruit_former_member("char002", "org002")
+		"Rejoining expelled organization: ",
+		simulation.recruit_former_member("char002", "org001")
 	)
 
 	print(
-		"Former member recruited again: ",
-		simulation.recruit_former_member("char002", "org001")
+		"Joining a different organization: ",
+		simulation.recruit_former_member("char002", "org002")
 	)
+	
+	#print(
+	#	"Former member recruited: ",
+	#	simulation.recruit_former_member("char002", "org002")
+	#)
+
+	#print(
+	#	"Former member recruited again: ",
+	#	simulation.recruit_former_member("char002", "org001")
+	#)
 	
 	
 	

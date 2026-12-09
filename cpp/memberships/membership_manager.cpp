@@ -717,4 +717,33 @@ namespace godot
         return true;
 
     }
+
+    bool MembershipManager::was_expelled_from_organization
+    (
+        const std::string& character_id,
+        const std::string& organization_id
+    ) const
+    {
+        for(const auto& entry:memberships)
+        {
+            const MembershipData& membership=entry.second;
+
+            if(membership.character_id!=character_id)
+            {
+                continue;
+            }
+
+            if(membership.organization_id!=organization_id)
+            {
+                continue;
+            }
+
+            if(membership.membership_status==MembershipStatus::EXPELLED)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
