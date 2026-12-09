@@ -73,4 +73,32 @@ namespace godot
 
         return true;
     }
+
+    bool CharacterManager::mark_character_retired
+    (
+        const std::string& character_id
+    )
+    {
+        auto character=characters.find(character_id);
+       
+        if(character==characters.end())
+        {
+            return false;
+        }
+
+        CharacterData& data=character->second;
+
+        if(!data.is_alive)
+        {
+            return false;
+        }
+        if(data.has_retired)
+        {
+            return false;
+        }
+
+        data.has_retired=true;
+        
+        return true;
+    }
 }

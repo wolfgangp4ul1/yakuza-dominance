@@ -544,4 +544,83 @@ namespace godot
         return true;
     }
 
+    bool MembershipManager::finalize_retirement
+    (
+        const std::string& character_id,
+        int month,
+        int year
+    )
+    {
+        auto active=active_memberships.find(character_id);
+
+        if(active==active_memberships.end())
+        {
+            return false;
+        }
+
+        auto member=memberships.find(active->second);
+
+        if(member==memberships.end())
+        {
+            return false;
+        }
+
+        MembershipData& membership=member->second;
+
+        if(membership.membership_status!=MembershipStatus::ACTIVE)
+        {
+            return false;
+        }
+
+        if(membership.leave_request_status!=LeaveRequestStatus::APPROVED)
+        {
+            return false;
+        }
+
+        if
+        (
+            month>12||
+            month<1||
+            year<1
+        )
+        {
+            return false;
+        }
+
+        if
+        (
+            membership.leave_decision!=LeaveDecision::ACCEPT_TRIBUTE&&
+            membership.leave_decision!=LeaveDecision::DEMAND_YUBITSUME&&
+            membership.leave_decision!=LeaveDecision::DEMAND_BOTH
+        )
+        {
+            return false;
+        }
+
+        if(membership.yubitsume_required)
+        {
+            return false;
+        }
+
+        if
+        (
+            (
+                membership.leave_decision==LeaveDecision::DEMAND_YUBITSUME||
+                membership.leave_decision==LeaveDecision::DEMAND_BOTH
+            ) && 
+            !membership.yubitsume_completed
+        )
+        {
+            return false;
+        }
+
+        membership.membership_status=MembershipStatus::LEFT;
+        membership.departure_month=month;
+        membership.departure_year=year;
+
+        active_memberships.erase(active);
+
+        return true;
+    }
+
 }

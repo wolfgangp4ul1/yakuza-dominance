@@ -26,5 +26,7 @@ namespace godot
                 int month,
                 int year
             );
+
+            bool mark_character_retired(const std::string& character_id);
     };
 }

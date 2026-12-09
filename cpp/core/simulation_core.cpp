@@ -289,6 +289,18 @@ namespace godot
             &SimulationCore::complete_yubitsume
         );
 
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "finalize_retirement",
+                "character_id",
+                "month",
+                "year"
+            ),
+            &SimulationCore::finalize_retirement
+        );
+
     }
 
     String SimulationCore::get_status_message() const
@@ -581,7 +593,14 @@ namespace godot
         std::string char_id=character_id.utf8().get_data();
         std::string org_id=organization_id.utf8().get_data();
 
-        if(character_manager.get_character(char_id)==nullptr)
+        const CharacterData* character=character_manager.get_character(char_id);
+
+        if
+        (
+            character==nullptr || 
+            !character->is_alive ||
+            character->has_retired
+        )
         {
             return false;
         }
@@ -852,5 +871,43 @@ namespace godot
         (
             char_id
         );
+    }
+
+    bool SimulationCore::finalize_retirement
+    (
+        const String& character_id,
+        int month,
+        int year
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        const CharacterData* character=character_manager.get_character(char_id);
+
+        if
+        (
+            character==nullptr ||
+            !character->is_alive ||
+            character->has_retired
+        )
+        {
+            return false;
+        }
+
+        if
+        (
+            !membership_manager.finalize_retirement
+            (
+                char_id,
+                month,
+                year
+            )
+        )
+        {
+            return false;
+        }
+
+        return character_manager.mark_character_retired(char_id);
+
     }
 }

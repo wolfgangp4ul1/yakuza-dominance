@@ -86,5 +86,12 @@ namespace godot
 
             bool mark_yubitsume_completed(const std::string& character_id);
 
+            bool finalize_retirement
+            (
+                const std::string& character_id,
+                int month,
+                int year
+            );
+
     };
 }

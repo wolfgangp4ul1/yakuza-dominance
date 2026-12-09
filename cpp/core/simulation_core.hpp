@@ -160,5 +160,12 @@ namespace godot
                 int month,
                 int year
             );
+
+            bool finalize_retirement
+            (
+                const String& character_id,
+                int month,
+                int year
+            );
     };
 }

@@ -209,7 +209,40 @@ func _ready() -> void:
 	)
 
 	print("Duplicate yubitsume completion: ", duplicate_yubitsume)
+	
+	var retirement_finalized = simulation.finalize_retirement(
+	"char001",
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
 
+	print("Retirement finalized: ", retirement_finalized)
+	
+	var duplicate_retirement = simulation.finalize_retirement(
+	"char001",
+	simulation.get_current_month(),
+	simulation.get_current_year()
+	)
+
+	print("Duplicate retirement: ", duplicate_retirement)
+	
+	print(
+	"Active member joining another organization: ",
+	simulation.recruit_character("char001", "org002")
+	)
+	print(
+	"Retired member attempting recruitment: ",
+	simulation.recruit_character("char001", "org002")
+	)
+	
+	
+	
+	
+	
+	
+	
+	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 		pass
