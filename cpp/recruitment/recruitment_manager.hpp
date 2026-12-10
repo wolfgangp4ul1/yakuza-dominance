@@ -34,6 +34,11 @@ namespace godot
                 const std::string& order_id
             ) const;
 
+            const RecruitmentOrderData* get_recruitment_order_by_recruiter
+            (
+                const std::string& recruiter_character_id
+            ) const;
+
             bool add_candidate
             (
                 const std::string& character_id,
@@ -64,5 +69,11 @@ namespace godot
                 const std::string& character_id,
                 const std::string& recruitment_order_id
             );
+
+            const RecruitmentCandidateData* get_candidate
+            (
+                const std::string& character_id,
+                const std::string& recruitment_order_id
+            ) const;
     };
 }

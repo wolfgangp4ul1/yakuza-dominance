@@ -216,8 +216,17 @@ namespace godot
 
             bool reject_recruitment_candidate
             (
-                const String& character_id,
+                const String& recruiter_character_id,
+                const String& candidate_character_id,
                 const String& recruitment_order_id
+            );
+
+            bool accept_recruitment_candidate
+            (
+                const String& recruiter_character_id,
+                const String& candidate_character_id,
+                const String& recruitment_order_id
+                 
             );
     };
 }

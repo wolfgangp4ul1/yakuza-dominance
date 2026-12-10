@@ -75,6 +75,32 @@ namespace godot
         return &order->second;
     }
 
+    const RecruitmentOrderData* RecruitmentManager::get_recruitment_order_by_recruiter
+    (
+        const std::string& recruiter_character_id
+    ) const
+    {
+        if(recruiter_character_id.empty())
+        {
+            return nullptr;
+        }
+
+        for(const auto& entry:orders)
+        {
+            const RecruitmentOrderData& order=entry.second;
+
+            if(order.recruiter_character_id==recruiter_character_id)
+            {
+                if(order.status==RecruitmentOrderStatus::IN_PROGRESS)
+                {
+                    return &order;
+                }
+            }
+        }
+
+        return nullptr;
+    }
+
     bool RecruitmentManager::add_candidate
     (
         const std::string& character_id,
@@ -292,5 +318,26 @@ namespace godot
         }
 
         return false;
+    }
+
+    const RecruitmentCandidateData* RecruitmentManager::get_candidate
+    (
+        const std::string& character_id,
+        const std::string& recruitment_order_id
+    ) const
+    {
+        for(const RecruitmentCandidateData& candidate:candidates)
+        {
+            if
+            (
+                candidate.character_id==character_id&&
+                candidate.recruitment_order_id==recruitment_order_id
+            )
+            {
+                return &candidate;
+            }
+        }
+
+        return nullptr;
     }
 }

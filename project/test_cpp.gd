@@ -303,6 +303,101 @@ func _ready() -> void:
 	print("Valid date (12, 1946): ", test_core.intialize(12, 1946))
 	
 	
+	print("\n--- RECRUITMENT TESTING ---\n")
+	# Create two potential candidates
+	simulation.create_character(
+		"char003",
+		"Suzuki",
+		"Akira",
+		8,
+		1922,
+	    "namba"
+	)
+
+	simulation.create_character(
+		"char004",
+		"Yamamoto",
+		"Hiroshi",
+		3,
+		1921,
+	    "namba"
+	)
+
+	# Issue recruitment order
+	var order_created = simulation.issue_recruitment_order(
+		"char002",
+	    "org002"
+	)
+
+	var order_id = simulation.get_recruitment_order_id("char002")
+
+	print("Recruitment order created: ", order_created)
+	print("Recruitment order ID: ", order_id)
+
+	# Add candidates
+	print(
+		"Add candidate 003: ",
+		simulation.add_recruitment_candidate(
+			"char003",
+			order_id,
+	        "NEWCOMER"
+		)
+	)
+
+	print(
+		"Add candidate 004: ",
+		simulation.add_recruitment_candidate(
+			"char004",
+			order_id,
+	        "NEWCOMER"
+		)
+	)
+
+	print(
+		"Candidates found: ",
+		simulation.get_recruitment_candidates(order_id)
+	)
+
+	# Complete the order
+	print(
+		"Complete recruitment order: ",
+		simulation.complete_recruitment_order(
+			"char002",
+			order_id
+		)
+	)
+
+	# Accept one candidate
+	print(
+		"Accept candidate 003: ",
+		simulation.accept_recruitment_candidate(
+			"char002",
+			"char003",
+			order_id
+		)
+	)
+
+	# Reject the other
+	print(
+		"Reject candidate 004: ",
+		simulation.reject_recruitment_candidate(
+			"char002",
+			"char004",
+			order_id
+		)
+	)
+
+	# Verify membership results
+	print(
+		"Candidate 003 organization: ",
+		simulation.get_member_organization_id("char003")
+	)
+
+	print(
+		"Candidate 004 organization: ",
+		simulation.get_member_organization_id("char004")
+	)
+	
 	
 	
 	
