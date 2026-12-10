@@ -7,6 +7,7 @@
 #include "organizations/organization_manager.hpp"
 #include "characters/character_manager.hpp"
 #include "memberships/membership_manager.hpp"
+#include "recruitment/recruitment_manager.hpp"
 
 namespace godot
 {
@@ -23,6 +24,8 @@ namespace godot
 
             MembershipManager membership_manager;
 
+            RecruitmentManager recruitment_manager;
+
             ScenarioLoader scenario_loader;
 
         protected:
@@ -33,7 +36,7 @@ namespace godot
 
             bool load_scenario(const String& file_path);
 
-            void intialize(int month, int year);
+            bool intialize(int month, int year);
 
             void advance_month();
 
@@ -50,6 +53,7 @@ namespace godot
                 const String& structure,
                 const String& parent_organization_id
             );
+
             int get_organization_count() const;
 
             String get_organization_name(const String& id) const;
@@ -181,5 +185,39 @@ namespace godot
                 int year
             );
 
+            bool issue_recruitment_order
+            (
+                const String& recruiter_character_id,
+                const String& organization_id
+            );
+
+            String get_recruitment_order_id
+            (
+                const String& recruiter_character_id
+            );
+
+            bool add_recruitment_candidate
+            (
+                const String& character_id,
+                const String& recruitment_order_id,
+                const String& candidate_type
+            );
+
+            PackedStringArray get_recruitment_candidates
+            (
+                const String& recruitment_order_id
+            );
+
+            bool complete_recruitment_order
+            (
+                const String& character_id,
+                const String& recruitment_order_id
+            );
+
+            bool reject_recruitment_candidate
+            (
+                const String& character_id,
+                const String& recruitment_order_id
+            );
     };
 }

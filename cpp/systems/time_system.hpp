@@ -9,7 +9,7 @@ namespace godot
             int current_year=0;
             int turn_number=0;
         public:
-            void set_starting_date(int month, int year);
+            bool set_starting_date(int month, int year);
             void advance_month();
             int get_current_year() const;
             int get_current_month() const;

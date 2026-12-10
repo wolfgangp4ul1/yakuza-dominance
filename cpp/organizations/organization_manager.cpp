@@ -50,6 +50,35 @@ namespace godot
             }
         }
 
+        int parent_house_depth=0;
+
+        std::string current_parent_id=organization.parent_organization_id;
+
+        while(!current_parent_id.empty())
+        {
+            auto current_parent=organizations.find(current_parent_id);
+
+            if(current_parent==organizations.end())
+            {
+                return false;
+            }
+
+            if(current_parent->second.structure!=OrganizationStructure::VASSAL_CREW)
+            {
+                parent_house_depth++;
+            }
+
+            current_parent_id=current_parent->second.parent_organization_id;
+        }
+
+        if
+        (
+            organization.structure==OrganizationStructure::VASSAL_HOUSE&&parent_house_depth>=3
+        )
+        {
+            return false;
+        }
+
         auto result=organizations.emplace(
             organization.id,
             organization
@@ -268,7 +297,8 @@ namespace godot
         if
         (
             organization==organizations.end() ||
-            organization->second.structure==OrganizationStructure::BOSS_HOUSE
+            organization->second.structure==OrganizationStructure::BOSS_HOUSE ||
+            organization->second.structure==OrganizationStructure::VASSAL_CREW
         )
         {
             return false;

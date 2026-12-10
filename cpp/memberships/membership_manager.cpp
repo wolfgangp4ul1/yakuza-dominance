@@ -509,13 +509,12 @@ namespace godot
             return false;
         }
 
-        membership.leave_decision_month=month;
-        membership.leave_decision_year=year;
-
         switch(decision)
         {
             case LeaveDecision::ACCEPT_TRIBUTE:
             {
+                membership.leave_decision_month=month;
+                membership.leave_decision_year=year;
                 membership.leave_request_status=LeaveRequestStatus::APPROVED;
                 membership.leave_decision=decision;
                 membership.tribute_accepted=true;
@@ -523,6 +522,8 @@ namespace godot
             }
             case LeaveDecision::DEMAND_YUBITSUME:
             {
+                membership.leave_decision_month=month;
+                membership.leave_decision_year=year;
                 membership.leave_request_status=LeaveRequestStatus::APPROVED;
                 membership.leave_decision=decision;
                 membership.yubitsume_required=true;
@@ -530,6 +531,8 @@ namespace godot
             }
             case LeaveDecision::DEMAND_BOTH:
             {
+                membership.leave_decision_month=month;
+                membership.leave_decision_year=year;
                 membership.leave_request_status=LeaveRequestStatus::APPROVED;
                 membership.leave_decision=decision;
                 membership.tribute_accepted=true;
@@ -538,6 +541,8 @@ namespace godot
             }
             case LeaveDecision::PUNISH_FOR_REQUEST:
             {
+                membership.leave_decision_month=month;
+                membership.leave_decision_year=year;
                 membership.leave_request_status=LeaveRequestStatus::DENIED;
                 membership.leave_decision=decision;
                 membership.yubitsume_required=true;
@@ -545,6 +550,8 @@ namespace godot
             }
             case LeaveDecision::REFUSE:
             {
+                membership.leave_decision_month=month;
+                membership.leave_decision_year=year;
                 membership.leave_request_status=LeaveRequestStatus::DENIED;
                 membership.leave_decision=decision;
                 return true;

@@ -287,7 +287,20 @@ func _ready() -> void:
 	#	"Former member recruited again: ",
 	#	simulation.recruit_former_member("char002", "org001")
 	#)
-	
+	print("\n--- INITIALIZATION DATE TESTING ---")
+
+	var test_core = SimulationCore.new()
+
+	print("Valid date (1, 1946): ", test_core.intialize(1, 1946))
+	print("Current date: ", test_core.get_current_month(), "/", test_core.get_current_year())
+
+	print("Invalid month 0: ", test_core.intialize(0, 1946))
+	print("Invalid month 13: ", test_core.intialize(13, 1946))
+	print("Invalid year 0: ", test_core.intialize(1, 0))
+
+	print("Date after invalid attempts: ", test_core.get_current_month(), "/", test_core.get_current_year())
+
+	print("Valid date (12, 1946): ", test_core.intialize(12, 1946))
 	
 	
 	

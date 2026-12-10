@@ -270,7 +270,7 @@ namespace godot
             (
                 "resolve_leave_request",
                 "character_id",
-                "decision"
+                "decision",
                 "month",
                 "year"
             ),
@@ -338,9 +338,9 @@ namespace godot
         if
         (
             scenario.id.empty() ||
-            scenario.starting_year < 1 ||
-            scenario.starting_month < 1 ||
-            scenario.starting_month > 12 ||
+            scenario.starting_year<1 ||
+            scenario.starting_month<1 ||
+            scenario.starting_month>12 ||
             scenario.city_name.empty() ||
             scenario.district_name.empty()
         )
@@ -348,17 +348,16 @@ namespace godot
             return false;
         }
         
-        time_system.set_starting_date
+        return time_system.set_starting_date
         (
             scenario.starting_month,
             scenario.starting_year
         );
-        return true;
     }
 
-    void SimulationCore::intialize(int month,int year)
+    bool SimulationCore::intialize(int month,int year)
     {
-        time_system.set_starting_date(month,year);
+        return time_system.set_starting_date(month,year);
     }
 
     void SimulationCore::advance_month()
@@ -572,6 +571,16 @@ namespace godot
         const String& location_id
     )
     {
+        if
+        (
+            birth_month<1 ||
+            birth_month>12 ||
+            birth_year<1
+        )
+        {
+            return false;
+        }
+
         CharacterData character;
 
         character.id= id.utf8().get_data();

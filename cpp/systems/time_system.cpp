@@ -2,11 +2,18 @@
 
 namespace godot
 {
-    void TimeSystem::set_starting_date(int month, int year) 
+    bool TimeSystem::set_starting_date(int month, int year) 
     {
+        if(month<1 || month>12 || year<1)
+        {
+            return false;
+        }
+
         current_month=month;
         current_year=year;
         turn_number=0;
+
+        return true;
     }
 
     void TimeSystem::advance_month()
