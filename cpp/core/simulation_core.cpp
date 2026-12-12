@@ -150,6 +150,29 @@ namespace godot
         );
 
         ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "set_character_skill",
+                "character_id",
+                "skill_name",
+                "value"
+            ),
+            &SimulationCore::set_character_skill
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_character_skill",
+                "character_id",
+                "skill_name"
+            ),
+            &SimulationCore::get_character_skill
+        );
+
+        ClassDB::bind_method
         (    
             D_METHOD("get_character_count"),
             &SimulationCore::get_character_count
@@ -672,6 +695,40 @@ namespace godot
         character.location_id=location_id.utf8().get_data();
 
         return character_manager.create_character(character);
+    }
+
+    bool SimulationCore::set_character_skill
+    (
+        const String& character_id,
+        const String& skill_name,
+        int value
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string skill=skill_name.utf8().get_data();
+
+        return character_manager.set_character_skill
+        (
+            char_id,
+            skill,
+            value
+        );
+    }
+
+    int SimulationCore::get_character_skill
+    (
+        const String& character_id,
+        const String& skill_name
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string skill=skill_name.utf8().get_data();
+
+        return character_manager.get_character_skill
+        (
+            char_id,
+            skill
+        );
     }
 
     int SimulationCore::get_character_count() const

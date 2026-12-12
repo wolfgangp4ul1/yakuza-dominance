@@ -18,6 +18,19 @@ namespace godot
 
             const CharacterData* get_character(const std::string& id) const;
 
+            bool set_character_skill
+            (
+                const std::string& character_id,
+                const std::string& skill_name,
+                int value
+            );
+
+            int get_character_skill
+            (
+                const std::string& character_id,
+                const std::string& skill_name
+            ) const;
+
             std::size_t get_character_count() const;
 
             bool complete_yubitsume
