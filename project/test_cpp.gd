@@ -80,6 +80,20 @@ func _ready() -> void:
 	print("Character count: ", simulation.get_character_count())
 	print("Character name: ", simulation.get_character_name("char001"))
 	
+	print("\n--- CHARACTER SKILL TESTING ---\n")
+
+	var skill_set = simulation.set_character_skill(
+		"char001",
+		"INTELLIGENCE",
+		70
+	)
+
+	print("Skill set: ", skill_set)
+	print(
+		"Natural intelligence: ",
+		simulation.get_character_skill("char001", "INTELLIGENCE")
+	)
+	
 	simulation.create_character(
 	"char002",
 	"Tanaka",
