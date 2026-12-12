@@ -14,9 +14,20 @@ namespace godot
         int combat=0; // Physical confrontations
     };
 
+    struct CharacterAttributes
+    {
+        bool analytical=false;
+        bool methodical=false;
+        bool decisive=false;
+        bool charismatic=false;
+        bool intimdiating=false;
+        bool agile=false;
+    };
+
     struct CharacterData
     {
         CharacterSkills skills;
+        CharacterAttributes attributes;
 
         std::string id;
         std::string family_name;
