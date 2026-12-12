@@ -29,6 +29,102 @@ namespace godot
         return &character->second;
     }
 
+    bool CharacterManager::set_character_skill
+    (
+        const std::string& character_id,
+        const std::string& skill_name,
+        int value
+    )
+    {
+        auto character=characters.find(character_id);
+
+        if(character==characters.end())
+        {
+            return false;
+        }
+
+        if(value<0||value>100)
+        {
+            return false;
+        }
+
+        CharacterSkills& skills=character->second.skills;
+
+        if(skill_name=="INTELLIGENCE")
+        {
+            skills.intelligence=value;
+        }
+        else if(skill_name=="ORGANIZATION")
+        {
+            skills.organization=value;
+        }
+        else if(skill_name=="MANAGEMENT")
+        {
+            skills.management=value;
+        }
+        else if(skill_name=="CHARISMA")
+        {
+            skills.charisma=value;
+        }
+        else if(skill_name=="INTIMIDATION")
+        {
+            skills.intimidation=value;
+        }
+        else if(skill_name=="COMBAT")
+        {
+            skills.combat=value;
+        }
+        else
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    int CharacterManager::get_character_skill
+    (
+        const std::string& character_id,
+        const std::string& skill_name
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return -1;
+        }
+        
+        const CharacterSkills& skills=character->skills;
+
+        if(skill_name=="INTELLIGENCE")
+        {
+            return skills.intelligence;
+        }
+        else if(skill_name=="ORGANIZATION")
+        {
+            return skills.organization;
+        }
+        else if(skill_name=="MANAGEMENT")
+        {
+            return skills.management;
+        }
+        else if(skill_name=="CHARISMA")
+        {
+            return skills.charisma;
+        }
+        else if(skill_name=="INTIMIDATION")
+        {
+            return skills.intimidation;
+        }
+        else if(skill_name=="COMBAT")
+        {
+            return skills.combat;
+        }
+
+        return -1;
+    }
+
     std::size_t CharacterManager::get_character_count() const
     {
         return characters.size();

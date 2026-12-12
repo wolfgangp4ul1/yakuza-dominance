@@ -20,7 +20,7 @@ namespace godot
         bool methodical=false;
         bool decisive=false;
         bool charismatic=false;
-        bool intimdiating=false;
+        bool intimidating=false;
         bool agile=false;
     };
 
@@ -28,6 +28,38 @@ namespace godot
     {
         CharacterSkills skills;
         CharacterAttributes attributes;
+
+        CharacterSkills get_effective_skills() const
+        {
+            CharacterSkills effective_skills = skills;
+
+            if(attributes.analytical)
+            {
+                effective_skills.intelligence+=10;
+            }
+            if(attributes.methodical)
+            {
+                effective_skills.organization+=10;
+            }
+            if(attributes.decisive)
+            {
+                effective_skills.management+=10;
+            }
+            if(attributes.charismatic)
+            {
+                effective_skills.charisma+=10;
+            }
+            if(attributes.intimidating)
+            {
+                effective_skills.intimidation+=10;
+            }
+            if(attributes.agile)
+            {
+                effective_skills.combat+=10;
+            }
+            
+            return effective_skills;
+        }
 
         std::string id;
         std::string family_name;
