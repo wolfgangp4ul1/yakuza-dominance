@@ -92,6 +92,19 @@ namespace godot
                 const String& location_id
             );
 
+            bool set_character_skill
+            (
+                const String& character_id,
+                const String& skill_name,
+                int value
+            );
+
+            int get_character_skill
+            (
+                const String& character_id,
+                const String& skill_name
+            ) const;
+
             int get_character_count() const;
 
             String get_character_name(const String& id) const;
