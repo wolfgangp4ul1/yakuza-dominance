@@ -75,5 +75,11 @@ namespace godot
                 const std::string& character_id,
                 const std::string& recruitment_order_id
             ) const;
+
+            std::vector<RecruitmentOrderData> get_in_progress_orders
+            (
+                int month,
+                int year
+            ) const;
     };
 }

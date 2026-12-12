@@ -340,4 +340,37 @@ namespace godot
 
         return nullptr;
     }
+
+    std::vector<RecruitmentOrderData> RecruitmentManager::get_in_progress_orders
+    (
+        int month,
+        int year
+    ) const
+    {
+        std::vector<RecruitmentOrderData> result;
+
+        if(month<1||month>12||year<1)
+        {
+            return result;
+        }
+
+        for(const auto& entry:orders)
+        {
+            const RecruitmentOrderData& order=entry.second;
+
+            if(order.status!=RecruitmentOrderStatus::IN_PROGRESS)
+            {
+                continue;
+            }
+
+            if(order.order_month!=month||order.order_year!=year)
+            {
+                continue;
+            }
+
+            result.push_back(order);
+        }
+
+        return result;
+    }
 }
