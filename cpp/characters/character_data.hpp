@@ -4,6 +4,18 @@
 
 namespace godot
 {
+    struct CharacterPersonality
+    {
+        bool brave=false;
+        bool cowardly=false;
+        bool ambitious=false;
+        bool loyal=false;
+        bool stubborn=false;
+        bool greedy=false;
+        bool aggressive=false;
+        bool cautious=false;
+    };
+
     struct CharacterSkills
     {
         int intelligence=0; // Advisory positions, strategic decisions, analysis and other intellectual work.
@@ -26,6 +38,7 @@ namespace godot
 
     struct CharacterData
     {
+        CharacterPersonality personality;
         CharacterSkills skills;
         CharacterAttributes attributes;
 

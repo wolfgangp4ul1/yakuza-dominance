@@ -92,6 +92,19 @@ namespace godot
                 const String& location_id
             );
 
+            bool set_character_personality
+            (
+                const String& character_id,
+                const String& trait_name,
+                bool value
+            );
+
+            bool has_character_personality
+            (
+                const String& character_id,
+                const String& trait_name
+            ) const;
+
             bool set_character_skill
             (
                 const String& character_id,
@@ -116,6 +129,12 @@ namespace godot
             (
                 const String& character_id,
                 const String& attribute_name
+            ) const;
+
+            int get_effective_character_skill
+            (
+                const String& character_id,
+                const String& skill_name
             ) const;
 
             int get_character_count() const;

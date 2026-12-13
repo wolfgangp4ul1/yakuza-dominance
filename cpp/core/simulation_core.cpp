@@ -153,6 +153,29 @@ namespace godot
         (
             D_METHOD
             (
+                "set_character_personality",
+                "character_id",
+                "trait_name",
+                "value"
+            ),
+            &SimulationCore::set_character_personality
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "has_character_personality",
+                "character_id",
+                "trait_name"
+            ),
+            &SimulationCore::has_character_personality
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
                 "set_character_skill",
                 "character_id",
                 "skill_name",
@@ -193,6 +216,17 @@ namespace godot
                 "attribute_name"
             ),
             &SimulationCore::has_character_attribute
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_effective_character_skill",
+                "character_id",
+                "skill_name"
+            ),
+            &SimulationCore::get_effective_character_skill
         );
 
         ClassDB::bind_method
@@ -720,6 +754,40 @@ namespace godot
         return character_manager.create_character(character);
     }
 
+    bool SimulationCore::set_character_personality
+    (
+        const String& character_id,
+        const String& trait_name,
+        bool value
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string trait=trait_name.utf8().get_data();
+
+        return character_manager.set_character_personality
+        (
+            char_id,
+            trait,
+            value
+        );
+    }
+
+    bool SimulationCore::has_character_personality
+    (
+        const String& character_id,
+        const String& trait_name
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string trait=trait_name.utf8().get_data();
+
+        return character_manager.has_character_personality
+        (
+            char_id,
+            trait
+        );
+    }
+
     bool SimulationCore::set_character_skill
     (
         const String& character_id,
@@ -785,6 +853,22 @@ namespace godot
         (
             char_id,
             attribute
+        );
+    }
+
+    int SimulationCore::get_effective_character_skill
+    (
+        const String& character_id,
+        const String& skill_name
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string skill=skill_name.utf8().get_data();
+
+        return character_manager.get_effective_character_skill
+        (
+            char_id,
+            skill
         );
     }
 
