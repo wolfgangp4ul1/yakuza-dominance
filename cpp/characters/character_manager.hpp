@@ -29,6 +29,19 @@ namespace godot
             (
                 const std::string& character_id,
                 const std::string& skill_name
+            )const;
+
+            bool set_character_attribute
+            (
+                const std::string& character_id,
+                const std::string& attribute_name,
+                bool value
+            );
+
+            bool has_character_attribute
+            (
+                const std::string& character_id,
+                const std::string& attribute_name
             ) const;
 
             std::size_t get_character_count() const;
