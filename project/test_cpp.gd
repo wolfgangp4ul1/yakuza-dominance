@@ -428,7 +428,19 @@ func _ready() -> void:
 	print("Removing ambitious: ", simulation.set_character_personality("char001", "AMBITIOUS", false))
 	print("Has ambitious: ", simulation.has_character_personality("char001", "AMBITIOUS"))
 	
-	
+	print("\nCHARACTER IDENTITY TESTING")
+
+	print("Family name: ", simulation.get_character_family_name("char001"))
+	print("Given name: ", simulation.get_character_given_name("char001"))
+	print("Birth month: ", simulation.get_character_birth_month("char001"))
+	print("Birth year: ", simulation.get_character_birth_year("char001"))
+	print("Location: ", simulation.get_character_location_id("char001"))
+
+	print("\nCHARACTER STATUS TESTING")
+
+	print("Yubitsume count: ", simulation.get_character_yubitsume_count("char001"))
+	print("Is alive: ", simulation.is_character_alive("char001"))
+	print("Has retired: ", simulation.has_character_retired("char001"))
 	
 	
 	

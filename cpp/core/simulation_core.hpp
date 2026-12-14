@@ -141,6 +141,22 @@ namespace godot
 
             String get_character_name(const String& id) const;
 
+            String get_character_family_name(const String& character_id) const;
+
+            String get_character_given_name(const String& character_id) const;
+
+            int get_character_birth_month(const String& character_id) const;
+
+            int get_character_birth_year(const String& character_id) const;
+
+            String get_character_location_id(const String& character_id) const;
+
+            int get_character_yubitsume_count(const String& character_id) const;
+
+            bool is_character_alive(const String& character_id) const;
+
+            bool has_character_retired(const String& character_id) const;
+
             bool recruit_character
             (
                 const String& character_id,
@@ -271,7 +287,6 @@ namespace godot
                 const String& recruiter_character_id,
                 const String& candidate_character_id,
                 const String& recruitment_order_id
-                 
             );
     };
 }

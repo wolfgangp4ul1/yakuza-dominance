@@ -242,6 +242,54 @@ namespace godot
         );
 
         ClassDB::bind_method
+        (    
+            D_METHOD("get_character_family_name","character_id"),
+            &SimulationCore::get_character_family_name
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_given_name","character_id"),
+            &SimulationCore::get_character_given_name
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_birth_month","character_id"),
+            &SimulationCore::get_character_birth_month
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_birth_year","character_id"),
+            &SimulationCore::get_character_birth_year
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_location_id","character_id"),
+            &SimulationCore::get_character_location_id
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_yubitsume_count","character_id"),
+            &SimulationCore::get_character_yubitsume_count
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("is_character_alive","character_id"),
+            &SimulationCore::is_character_alive
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("has_character_retired","character_id"),
+            &SimulationCore::has_character_retired
+        );
+
+        ClassDB::bind_method
         (
             D_METHOD
             (
