@@ -29,6 +29,113 @@ namespace godot
         return &character->second;
     }
 
+    bool CharacterManager::set_character_personality
+    (
+        const std::string& character_id,
+        const std::string& trait_name,
+        bool value
+    )
+    {
+        auto character=characters.find(character_id);
+
+        if(character==characters.end())
+        {
+            return false;
+        }
+
+        CharacterPersonality& personality=character->second.personality;
+
+        if(trait_name=="BRAVE")
+        {
+            personality.brave=value;
+        }
+        else if(trait_name=="COWARDLY")
+        {
+            personality.cowardly=value;
+        }
+        else if(trait_name=="AMBITIOUS")
+        {
+            personality.ambitious=value;
+        }
+        else if(trait_name=="LOYAL")
+        {
+            personality.loyal=value;
+        }
+        else if(trait_name=="STUBBORN")
+        {
+            personality.stubborn=value;
+        }
+        else if(trait_name=="GREEDY")
+        {
+            personality.greedy=value;
+        }
+        else if(trait_name=="AGGRESSIVE")
+        {
+            personality.aggressive=value;
+        }
+        else if(trait_name=="CAUTIOUS")
+        {
+            personality.cautious=value;
+        }
+        else
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    bool CharacterManager::has_character_personality
+    (
+        const std::string& character_id,
+        const std::string& trait_name
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return false;
+        }
+
+        const CharacterPersonality& personality=character->personality;
+
+        if(trait_name=="BRAVE")
+        {
+            return personality.brave;
+        }
+        else if(trait_name=="COWARDLY")
+        {
+            return personality.cowardly;
+        }
+        else if(trait_name=="AMBITIOUS")
+        {
+            return personality.ambitious;
+        }
+        else if(trait_name=="LOYAL")
+        {
+            return personality.loyal;
+        }
+        else if(trait_name=="STUBBORN")
+        {
+            return personality.stubborn;
+        }
+        else if(trait_name=="GREEDY")
+        {
+            return personality.greedy;
+        }
+        else if(trait_name=="AGGRESSIVE")
+        {
+            return personality.aggressive;
+        }
+        else if(trait_name=="CAUTIOUS")
+        {
+            return personality.cautious;
+        }
+        
+        return false;
+    }
+
     bool CharacterManager::set_character_skill
     (
         const std::string& character_id,
@@ -120,6 +227,140 @@ namespace godot
         else if(skill_name=="COMBAT")
         {
             return skills.combat;
+        }
+
+        return -1;
+    }
+
+    bool CharacterManager::set_character_attribute
+    (
+        const std::string& character_id,
+        const std::string& attribute_name,
+        bool value   
+    )
+    {
+        auto character=characters.find(character_id);
+
+        if(character==characters.end())
+        {
+            return false;
+        }
+
+        CharacterAttributes& attributes=character->second.attributes;
+
+        if(attribute_name=="ANALYTICAL")
+        {
+            attributes.analytical=value;
+        }
+        else if(attribute_name=="METHODICAL")
+        {
+            attributes.methodical=value;
+        }
+        else if(attribute_name=="DECISIVE")
+        {
+            attributes.decisive=value;
+        }
+        else if(attribute_name=="CHARISMATIC")
+        {
+            attributes.charismatic=value;
+        }
+        else if(attribute_name=="INTIMIDATING")
+        {
+            attributes.intimidating=value;
+        }
+        else if(attribute_name=="AGILE")
+        {
+            attributes.agile=value;
+        }
+        else
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    bool CharacterManager::has_character_attribute
+    (
+        const std::string& character_id,
+        const std::string& attribute_name
+    )const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return false;
+        }
+
+        const CharacterAttributes& attributes=character->attributes;
+
+        if(attribute_name=="ANALYTICAL")
+        {
+            return attributes.analytical;
+        }
+        else if(attribute_name=="METHODICAL")
+        {
+            return attributes.methodical;
+        }
+        else if(attribute_name=="DECISIVE")
+        {
+            return attributes.decisive;
+        }
+        else if(attribute_name=="CHARISMATIC")
+        {
+            return attributes.charismatic;
+        }
+        else if(attribute_name=="INTIMIDATING")
+        {
+            return attributes.intimidating;
+        }
+        else if(attribute_name=="AGILE")
+        {
+            return attributes.agile;
+        }
+
+        return false;
+    }
+
+    int CharacterManager::get_effective_character_skill
+    (
+        const std::string& character_id,
+        const std::string& skill_name
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return -1;
+        }
+
+        const CharacterSkills effective_skills=character->get_effective_skills();
+
+        if(skill_name=="INTELLIGENCE")
+        {
+            return effective_skills.intelligence;
+        }
+        else if(skill_name=="ORGANIZATION")
+        {
+            return effective_skills.organization;
+        }
+        else if(skill_name=="MANAGEMENT")
+        {
+            return effective_skills.management;
+        }
+        else if(skill_name=="CHARISMA")
+        {
+            return effective_skills.charisma;
+        }
+        else if(skill_name=="INTIMIDATION")
+        {
+            return effective_skills.intimidation;
+        }
+        else if(skill_name=="COMBAT")
+        {
+            return effective_skills.combat;
         }
 
         return -1;

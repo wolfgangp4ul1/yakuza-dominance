@@ -409,9 +409,24 @@ func _ready() -> void:
 
 	print(
 		"Candidate 004 organization: ",
-		simulation.get_member_organization_id("char004")
+		simulation.get_member_organization_id("char004"),
+		"\n\n\n\n"
 	)
 	
+	print("Setting intelligence: ", simulation.set_character_skill("char001", "INTELLIGENCE", 70))
+	print("Assigning analytical: ", simulation.set_character_attribute("char001", "ANALYTICAL", true))
+
+	print("Natural intelligence: ", simulation.get_character_skill("char001", "INTELLIGENCE"))
+	print("Has analytical: ", simulation.has_character_attribute("char001", "ANALYTICAL"))
+	print("Effective intelligence: ", simulation.get_effective_character_skill("char001", "INTELLIGENCE"))
+	print("Assigning ambitious: ", simulation.set_character_personality("char001", "AMBITIOUS", true))
+	print("Has ambitious: ", simulation.has_character_personality("char001", "AMBITIOUS"))
+
+	print("Assigning stubborn: ", simulation.set_character_personality("char001", "STUBBORN", true))
+	print("Has stubborn: ", simulation.has_character_personality("char001", "STUBBORN"))
+
+	print("Removing ambitious: ", simulation.set_character_personality("char001", "AMBITIOUS", false))
+	print("Has ambitious: ", simulation.has_character_personality("char001", "AMBITIOUS"))
 	
 	
 	
