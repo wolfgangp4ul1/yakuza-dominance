@@ -455,7 +455,11 @@ func _ready() -> void:
 	var leader_id = simulation.get_organization_leader_id("org002")
 	print("Organization leader: ", leader_id)
 	
-	
+	var wrong_org_leader = simulation.set_organization_leader("org002", "char005")
+	print("Wrong organization rejected: ", not wrong_org_leader)
+
+	var unknown_org = simulation.set_organization_leader("org999", "char002")
+	print("Unknown organization rejected: ", not unknown_org)
 	
 	
 	
