@@ -175,7 +175,93 @@ namespace godot
         return String(full_name.c_str());
     }
 
-        bool SimulationCore::finalize_retirement
+    String SimulationCore::get_character_family_name
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        std::string family_name=character_manager.get_character_family_name(char_id);
+
+        return String(family_name.c_str());
+    }
+
+    String SimulationCore::get_character_given_name
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        std::string given_name=character_manager.get_character_given_name(char_id);
+
+        return String(given_name.c_str());
+    }
+
+    int SimulationCore::get_character_birth_month
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return character_manager.get_character_birth_month(char_id);
+    }
+
+    int SimulationCore::get_character_birth_year
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return character_manager.get_character_birth_year(char_id);
+    }
+
+    String SimulationCore::get_character_location_id
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        std::string location_id=character_manager.get_character_location_id(char_id);
+
+        return String(location_id.c_str());
+    }
+
+    int SimulationCore::get_character_yubitsume_count
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return character_manager.get_character_yubitsume_count(char_id);
+    }
+
+    bool SimulationCore::is_character_alive
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return character_manager.is_character_alive(char_id);
+    }
+
+    bool SimulationCore::has_character_retired
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+
+        return character_manager.has_character_retired(char_id);
+    }
+
+    bool SimulationCore::finalize_retirement
     (
         const String& character_id,
         int month,

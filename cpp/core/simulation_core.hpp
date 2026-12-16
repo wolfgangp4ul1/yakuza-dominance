@@ -60,6 +60,17 @@ namespace godot
 
             String get_parent_organization_id(const String& id) const;
 
+            bool set_organization_leader
+            (
+                const String& organization_id,
+                const String& character_id
+            );
+
+            String get_organization_leader_id
+            (
+                const String& organization_id
+            ) const;
+
             PackedStringArray get_direct_subsidiaries(const String& id) const;
 
             String get_ultimate_boss_house_id(const String& id) const;
@@ -141,6 +152,22 @@ namespace godot
 
             String get_character_name(const String& id) const;
 
+            String get_character_family_name(const String& character_id) const;
+
+            String get_character_given_name(const String& character_id) const;
+
+            int get_character_birth_month(const String& character_id) const;
+
+            int get_character_birth_year(const String& character_id) const;
+
+            String get_character_location_id(const String& character_id) const;
+
+            int get_character_yubitsume_count(const String& character_id) const;
+
+            bool is_character_alive(const String& character_id) const;
+
+            bool has_character_retired(const String& character_id) const;
+
             bool recruit_character
             (
                 const String& character_id,
@@ -161,6 +188,17 @@ namespace godot
             ) const;
 
             String get_member_organization_id
+            (
+                const String& character_id
+            ) const;
+
+            bool set_superior_member
+            (
+                const String& character_id,
+                const String& superior_character_id
+            );
+
+            String get_superior_member
             (
                 const String& character_id
             ) const;
@@ -271,7 +309,6 @@ namespace godot
                 const String& recruiter_character_id,
                 const String& candidate_character_id,
                 const String& recruitment_order_id
-                 
             );
     };
 }

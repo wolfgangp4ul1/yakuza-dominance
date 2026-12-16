@@ -46,6 +46,17 @@ namespace godot
                 const std::string& character_id
             ) const;
 
+            bool set_superior_member
+            (
+                const std::string& character_id,
+                const std::string& superior_character_id
+            );
+
+            std::string get_superior_member
+            (
+                const std::string& character_id
+            ) const;
+
             bool mark_associate_proven
             (
                 const std::string& character_id,
@@ -111,6 +122,5 @@ namespace godot
                 const std::string& character_id,
                 const std::string& organization_id
             ) const;
-            
     };
 }

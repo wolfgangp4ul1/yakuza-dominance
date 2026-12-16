@@ -29,6 +29,126 @@ namespace godot
         return &character->second;
     }
 
+    std::string CharacterManager::get_character_family_name
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return "";
+        }
+
+        return character->family_name;
+    }
+
+    std::string CharacterManager::get_character_given_name
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return "";
+        }
+
+        return character->given_name;
+    }
+
+    int CharacterManager::get_character_birth_month
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return -1;
+        }
+
+        return character->birth_month;
+    }
+
+    int CharacterManager::get_character_birth_year
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return -1;
+        }
+
+        return character->birth_year;
+    }
+
+    std::string CharacterManager::get_character_location_id
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return "";
+        }
+
+        return character->location_id;
+    }
+    
+    int CharacterManager::get_character_yubitsume_count
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return -1;
+        }
+
+        return character->yubitsume_count;
+    }
+
+    bool CharacterManager::is_character_alive
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return false;
+        }
+
+        return character->is_alive;
+    }
+
+    bool CharacterManager::has_character_retired
+    (
+        const std::string& character_id
+    ) const
+    {
+        const CharacterData* character=get_character(character_id);
+
+        if(character==nullptr)
+        {
+            return false;
+        }
+
+        return character->has_retired;
+    }
+
     bool CharacterManager::set_character_personality
     (
         const std::string& character_id,

@@ -18,6 +18,26 @@ namespace godot
 
             const CharacterData* get_character(const std::string& id) const;
 
+            std::string get_character_family_name
+            (
+                const std::string& character_id
+            ) const;
+
+            std::string get_character_given_name
+            (
+                const std::string& character_id
+            ) const;
+
+            int get_character_birth_month(const std::string& character_id) const;
+            int get_character_birth_year(const std::string& character_id) const;
+
+            std::string get_character_location_id(const std::string& character_id) const;
+
+            int get_character_yubitsume_count(const std::string& character_id) const;
+
+            bool is_character_alive(const std::string& character_id) const;
+            bool has_character_retired(const std::string& character_id) const;
+
             bool set_character_personality
             (
                 const std::string& character_id,

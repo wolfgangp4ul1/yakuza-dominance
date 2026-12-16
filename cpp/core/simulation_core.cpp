@@ -80,6 +80,27 @@ namespace godot
 
         ClassDB::bind_method
         (
+            D_METHOD
+            (
+                "set_organization_leader",
+                "organization_id",
+                "character_id"
+            ),
+            &SimulationCore::set_organization_leader
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_organization_leader_id",
+                "organization_id"
+            ),
+            &SimulationCore::get_organization_leader_id
+        );
+
+        ClassDB::bind_method
+        (
             D_METHOD("get_direct_subsidiaries","id"),
             &SimulationCore::get_direct_subsidiaries
         );
@@ -242,6 +263,54 @@ namespace godot
         );
 
         ClassDB::bind_method
+        (    
+            D_METHOD("get_character_family_name","character_id"),
+            &SimulationCore::get_character_family_name
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_given_name","character_id"),
+            &SimulationCore::get_character_given_name
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_birth_month","character_id"),
+            &SimulationCore::get_character_birth_month
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_birth_year","character_id"),
+            &SimulationCore::get_character_birth_year
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_location_id","character_id"),
+            &SimulationCore::get_character_location_id
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("get_character_yubitsume_count","character_id"),
+            &SimulationCore::get_character_yubitsume_count
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("is_character_alive","character_id"),
+            &SimulationCore::is_character_alive
+        );
+
+        ClassDB::bind_method
+        (    
+            D_METHOD("has_character_retired","character_id"),
+            &SimulationCore::has_character_retired
+        );
+
+        ClassDB::bind_method
         (
             D_METHOD
             (
@@ -266,6 +335,27 @@ namespace godot
         (
             D_METHOD("get_membership_count"),
             &SimulationCore::get_membership_count
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "set_superior_member",
+                "character_id",
+                "superior_character_id"
+            ),
+            &SimulationCore::set_superior_member
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_superior_member",
+                "character_id"
+            ),
+            &SimulationCore::get_superior_member
         );
 
         ClassDB::bind_method

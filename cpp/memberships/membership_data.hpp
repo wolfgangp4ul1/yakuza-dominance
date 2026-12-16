@@ -70,6 +70,7 @@ namespace godot
         std::string membership_id;
         std::string character_id;
         std::string organization_id;
+        std::string superior_character_id;
 
         MembershipRank rank= MembershipRank::ASSOCIATE;
         MembershipLineage lineage=MembershipLineage::NONE;

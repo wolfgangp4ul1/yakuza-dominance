@@ -21,7 +21,9 @@ namespace godot
     {
         std::string id;
         std::string name;
+        std::string leader_character_id;
         std::string parent_organization_id;
+        
 
         OrganizationType type;
         OrganizationStructure structure;

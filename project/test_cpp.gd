@@ -428,6 +428,47 @@ func _ready() -> void:
 	print("Removing ambitious: ", simulation.set_character_personality("char001", "AMBITIOUS", false))
 	print("Has ambitious: ", simulation.has_character_personality("char001", "AMBITIOUS"))
 	
+	print("\nCHARACTER IDENTITY TESTING")
+
+	print("Family name: ", simulation.get_character_family_name("char001"))
+	print("Given name: ", simulation.get_character_given_name("char001"))
+	print("Birth month: ", simulation.get_character_birth_month("char001"))
+	print("Birth year: ", simulation.get_character_birth_year("char001"))
+	print("Location: ", simulation.get_character_location_id("char001"))
+
+	print("\nCHARACTER STATUS TESTING")
+
+	print("Yubitsume count: ", simulation.get_character_yubitsume_count("char001"))
+	print("Is alive: ", simulation.is_character_alive("char001"))
+	print("Has retired: ", simulation.has_character_retired("char001"))
+	
+	var result = simulation.set_superior_member("char003", "char002")
+
+	print("Superior assigned: ", result)
+	print("Char003's superior: ", simulation.get_superior_member("char003"))
+	
+	print("\n ORGANIZATION LEADER TESTING")
+
+	var leader_set = simulation.set_organization_leader("org002", "char002")
+	print("Leader appointed: ", leader_set)
+
+	var leader_id = simulation.get_organization_leader_id("org002")
+	print("Organization leader: ", leader_id)
+	
+	var wrong_org_leader = simulation.set_organization_leader("org002", "char005")
+	print("Wrong organization rejected: ", not wrong_org_leader)
+
+	var unknown_org = simulation.set_organization_leader("org999", "char002")
+	print("Unknown organization rejected: ", not unknown_org)
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 	
 	
