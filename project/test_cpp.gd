@@ -442,6 +442,10 @@ func _ready() -> void:
 	print("Is alive: ", simulation.is_character_alive("char001"))
 	print("Has retired: ", simulation.has_character_retired("char001"))
 	
+	var result = simulation.set_superior_member("char003", "char002")
+
+	print("Superior assigned: ", result)
+	print("Char003's superior: ", simulation.get_superior_member("char003"))
 	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -162,6 +162,61 @@ namespace godot
         return active_memberships.find(character_id)!=active_memberships.end();
     }
 
+    bool MembershipManager::set_superior_member
+    (
+        const std::string& character_id,
+        const std::string& superior_character_id
+    )
+    {
+        if
+        (
+            character_id.empty()||
+            superior_character_id.empty()||
+            character_id==superior_character_id
+        )
+        {
+            return false;
+        }
+
+        auto member=active_memberships.find(character_id);
+        auto superior=active_memberships.find(superior_character_id);
+
+        if
+        (
+            member==active_memberships.end()||
+            superior==active_memberships.end()
+        )
+        {
+            return false;
+        }
+
+        auto membership=memberships.find(member->second);
+
+        if(membership==memberships.end())
+        {
+            return false;
+        }
+
+        membership->second.superior_character_id=superior_character_id;
+
+        return true;
+    }
+
+    std::string MembershipManager::get_superior_member
+    (
+        const std::string& character_id
+    ) const
+    {
+        const MembershipData* membership=get_membership(character_id);
+
+        if(membership==nullptr)
+        {
+            return "";
+        }
+
+        return membership->superior_character_id;
+    }
+
     bool MembershipManager::mark_associate_proven
     (
         const std::string& character_id,

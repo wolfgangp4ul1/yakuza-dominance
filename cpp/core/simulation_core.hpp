@@ -181,6 +181,17 @@ namespace godot
                 const String& character_id
             ) const;
 
+            bool set_superior_member
+            (
+                const String& character_id,
+                const String& superior_character_id
+            );
+
+            String get_superior_member
+            (
+                const String& character_id
+            ) const;
+
             bool mark_associate_proven
             (
                 const String& character_id,

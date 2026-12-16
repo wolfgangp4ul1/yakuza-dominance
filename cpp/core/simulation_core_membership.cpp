@@ -128,6 +128,33 @@ namespace godot
         return membership_manager.get_organization_member_count(org_id);
     }
 
+    bool SimulationCore::set_superior_member
+    (
+        const String& character_id,
+        const String& superior_character_id
+    )
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string superior_id=superior_character_id.utf8().get_data();
+
+        return membership_manager.set_superior_member
+        (
+            char_id,
+            superior_id
+        );
+    }
+
+    String SimulationCore::get_superior_member
+    (
+        const String& character_id
+    ) const
+    {
+        std::string char_id=character_id.utf8().get_data();
+        std::string superior_id=membership_manager.get_superior_member(char_id);
+
+        return String(superior_id.c_str());
+    }
+
     bool SimulationCore::mark_associate_proven
     (
             const String& character_id,

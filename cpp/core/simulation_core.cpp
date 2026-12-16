@@ -320,6 +320,27 @@ namespace godot
         (
             D_METHOD
             (
+                "set_superior_member",
+                "character_id",
+                "superior_character_id"
+            ),
+            &SimulationCore::set_superior_member
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_superior_member",
+                "character_id"
+            ),
+            &SimulationCore::get_superior_member
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
                 "get_organization_member_count",
                 "organization_id"
             ),
