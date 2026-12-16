@@ -20,6 +20,17 @@ namespace godot
 
             size_t get_organization_count() const;
 
+            bool set_organization_leader
+            (
+                const std::string& organization_id,
+                const std::string& character_id
+            );
+
+            std::string get_organization_leader_id
+            (
+                const std::string& organization_id
+            ) const;
+
             std::string get_parent_organization_id(const std::string& id) const;
 
             std::vector<std::string> get_direct_subsidiaries

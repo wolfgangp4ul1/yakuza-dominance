@@ -107,6 +107,43 @@ namespace godot
         return organizations.size();
     }
 
+    bool OrganizationManager::set_organization_leader
+    (
+        const std::string& organization_id,
+        const std::string& character_id
+    )
+    {
+        auto organization=organizations.find(organization_id);
+
+        if
+        (
+            organization==organizations.end()||
+            character_id.empty()
+        )
+        {
+            return false;
+        }
+
+        organization->second.leader_character_id=character_id;
+
+        return true;
+    }
+
+    std::string OrganizationManager::get_organization_leader_id
+    (
+        const std::string& organization_id
+    ) const
+    {
+        auto organization=organizations.find(organization_id);
+
+        if(organization==organizations.end())
+        {
+            return "";
+        }
+
+        return organization->second.leader_character_id;
+    }
+
     std::string OrganizationManager::get_parent_organization_id(const std::string& id) const
     {
         auto organization=organizations.find(id);

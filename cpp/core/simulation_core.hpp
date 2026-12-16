@@ -60,6 +60,17 @@ namespace godot
 
             String get_parent_organization_id(const String& id) const;
 
+            bool set_organization_leader
+            (
+                const String& organization_id,
+                const String& character_id
+            );
+
+            String get_organization_leader_id
+            (
+                const String& organization_id
+            ) const;
+
             PackedStringArray get_direct_subsidiaries(const String& id) const;
 
             String get_ultimate_boss_house_id(const String& id) const;

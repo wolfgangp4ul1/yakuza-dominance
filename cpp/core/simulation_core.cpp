@@ -80,6 +80,27 @@ namespace godot
 
         ClassDB::bind_method
         (
+            D_METHOD
+            (
+                "set_organization_leader",
+                "organization_id",
+                "character_id"
+            ),
+            &SimulationCore::set_organization_leader
+        );
+
+        ClassDB::bind_method
+        (
+            D_METHOD
+            (
+                "get_organization_leader_id",
+                "organization_id"
+            ),
+            &SimulationCore::get_organization_leader_id
+        );
+
+        ClassDB::bind_method
+        (
             D_METHOD("get_direct_subsidiaries","id"),
             &SimulationCore::get_direct_subsidiaries
         );

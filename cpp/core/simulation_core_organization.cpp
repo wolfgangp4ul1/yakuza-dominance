@@ -83,6 +83,58 @@ namespace godot
         return String(parent_id.c_str());
     }
 
+    bool SimulationCore::set_organization_leader
+    (
+        const String& organization_id,
+        const String& character_id
+    )
+    {
+        std::string org_id=organization_id.utf8().get_data();
+        std::string char_id=character_id.utf8().get_data();
+
+        const OrganizationData* organization=organization_manager.get_organization(org_id);
+
+        if(organization==nullptr)
+        {
+            return false;
+        }
+
+        if(organization->structure==OrganizationStructure::VASSAL_CREW)
+        {
+            return false;
+        }
+
+        const MembershipData* membership=membership_manager.get_membership(char_id);
+
+        if
+        (
+            membership==nullptr||
+            membership->organization_id!=org_id
+        )
+        {
+            return false;
+        }
+
+        return organization_manager.set_organization_leader
+        (
+            org_id,
+            char_id
+        );
+    }
+
+    String SimulationCore::get_organization_leader_id
+    (
+        const String& organization_id
+    ) const
+    {
+        std::string leader_id=organization_manager.get_organization_leader_id
+        (
+            organization_id.utf8().get_data()
+        );
+
+        return String(leader_id.c_str());
+    }
+
     PackedStringArray SimulationCore::get_direct_subsidiaries
     (
         const String& id

@@ -447,6 +447,27 @@ func _ready() -> void:
 	print("Superior assigned: ", result)
 	print("Char003's superior: ", simulation.get_superior_member("char003"))
 	
+	print("\n ORGANIZATION LEADER TESTING")
+
+	var leader_set = simulation.set_organization_leader("org002", "char002")
+	print("Leader appointed: ", leader_set)
+
+	var leader_id = simulation.get_organization_leader_id("org002")
+	print("Organization leader: ", leader_id)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
